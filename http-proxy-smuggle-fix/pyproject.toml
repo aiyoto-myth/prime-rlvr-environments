@@ -1,0 +1,34 @@
+[project]
+name = "http-proxy-smuggle-fix"
+version = "0.1.0"
+description = "Open Access anti-reward-hacking RLVR environment: deterministic HTTP/1.1 reverse-proxy RFC 9112 request smuggling, header splitting, hop-by-hop stripping, and X-Forwarded-For trust-boundary hardening."
+readme = "README.md"
+requires-python = ">=3.11"
+tags = [
+    "rlvr",
+    "http",
+    "rfc9112",
+    "request-smuggling",
+    "reverse-proxy",
+    "security",
+    "anti-cheat",
+    "isolated-scoring",
+    "open-access",
+    "v1",
+]
+dependencies = []
+
+[project.optional-dependencies]
+verifiers = [
+    "verifiers>=0.5.3.dev1",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["verifiers_adapter.py", "hidden_verifier"]

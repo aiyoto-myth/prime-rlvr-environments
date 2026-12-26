@@ -1,0 +1,34 @@
+[project]
+name = "raft-log-compaction-forensics"
+version = "0.1.0"
+description = "Application-Only tier anti-reward-hacking RLVR environment: multi-node Raft consensus & log compaction incident forensics with 6-layer isolated verification and independent parent-process Raft safety invariant auditing."
+readme = "README.md"
+requires-python = ">=3.11"
+tags = [
+    "rlvr",
+    "raft",
+    "distributed-systems",
+    "consensus",
+    "incident-forensics",
+    "chaos-engineering",
+    "anti-cheat",
+    "isolated-scoring",
+    "multi-turn",
+    "v1",
+]
+dependencies = []
+
+[project.optional-dependencies]
+verifiers = [
+    "verifiers>=0.5.3.dev1",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["verifiers_adapter.py", "hidden_verifier"]

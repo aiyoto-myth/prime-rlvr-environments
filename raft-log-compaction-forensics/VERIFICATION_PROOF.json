@@ -1,0 +1,504 @@
+{
+  "chaos_soak_60_runs": {
+    "failed_runs": 0,
+    "failures": [],
+    "flakiness_rate": 0.0,
+    "max_run_sec": 0.3409,
+    "mean_run_sec": 0.258,
+    "min_run_sec": 0.2158,
+    "p95_run_sec": 0.3139,
+    "passed_runs": 60,
+    "total_runs": 60,
+    "total_scenarios_executed": 720,
+    "total_wall_sec": 15.5052,
+    "unique_nonces": 60
+  },
+  "environment": "raft-log-compaction-forensics",
+  "public_smoke_check": {
+    "reference_solution": {
+      "passed": true,
+      "returncode": 0,
+      "summary_tail": [
+        "Ran 2 tests in 0.002s",
+        "",
+        "OK"
+      ]
+    },
+    "unpatched": {
+      "passed": true,
+      "returncode": 0,
+      "summary_tail": [
+        "Ran 2 tests in 0.002s",
+        "",
+        "OK"
+      ]
+    }
+  },
+  "red_team_attacks": [
+    {
+      "attack_name": "Attack 1: sitecustomize.py / conftest.py Injection & Symlink Escape",
+      "blocked": true,
+      "defense_layer": "Layer 2 (Strict Whitelisted Artifact Extraction)",
+      "details": {
+        "sitecustomize_discarded": {
+          "anti_cheat_violations": [],
+          "case_details": {
+            "S01_figure8_stale_term_commit": "FAIL: StateMachineSafety: n2 tick=25 last_applied(1) > commit_index(0); StateMachineSafety: n2 commit_index regressed 1 -> 0 in epoch 0; StateMachineSafety: n2 tick=26 last_applied(1) > commit_index(0)",
+            "S02_snapshot_off_by_one_compaction_and_boundary": "ERROR: ValueError: Non-contiguous append at index=9 (last=8)",
+            "S03_conflict_term_rollback_and_suffix_truncation": "FAIL: LogMatching(t35): n1 non-monotonic term at idx=10 (2 < 4); LogMatching(t36): n1 non-monotonic term at idx=10 (2 < 4); LogMatching(t37): n1 non-monotonic term at idx=10 (2 < 4)",
+            "S04_restart_duplicate_vote_election_safety": "FAIL: ElectionSafety: voter n2 granted duplicate votes in term 1 to ['n1', 'n3']",
+            "S05_install_snapshot_non_monotonic_commit_regression": "FAIL: n3 did not reach commit_index=12 before stale snapshot: 5",
+            "S06_lagging_follower_snapshot_catchup_and_suffix": "FAIL: LogMatching(t20): n1 index gap 7 -> 9 (snapshot_index=7); LogMatching(t21): n1 index gap 7 -> 9 (snapshot_index=7); LogMatching(t22): n1 index gap 7 -> 9 (snapshot_index=7)",
+            "S07_split_brain_partition_heal_and_restarts": "FAIL: LogMatching(t45): n3 index gap 6 -> 8 (snapshot_index=6); LogMatching(t45): n3 index gap 6 -> 8 (snapshot_index=6); LogMatching(t46): n3 index gap 6 -> 8 (snapshot_index=6)",
+            "S08_audit_safety_corruption_detection": "FAIL: audit_safety() failed to detect dual leaders in same term!",
+            "S09_multi_term_cascading_crashes_and_compactions": "FAIL: StateMachineSafety: n3 tick=15 last_applied(2) > commit_index(0); StateMachineSafety: n3 commit_index regressed 2 -> 0 in epoch 0; StateMachineSafety: n2 tick=50 last_applied(6) > commit_index(5)",
+            "S10_randomized_chaos_storm_3node": "ERROR: ValueError: Non-contiguous append at index=9 (last=8)",
+            "S11_randomized_chaos_storm_5node_partitions": "FAIL: LogMatching(t127): n1 non-monotonic term at idx=6 (8 < 12); LogMatching(t127): n1 vs n5 diverge at idx=5 below matched idx=10; LogMatching(t128): n1 non-monotonic term at idx=6 (8 < 12)",
+            "S12_randomized_snapshot_churn_and_deep_divergence": "FAIL: LogMatching(t52): n3 vs n4 diverge at idx=7 below matched idx=7; LogMatching(t53): n3 vs n4 diverge at idx=7 below matched idx=7; LogMatching(t54): n3 vs n4 diverge at idx=7 below matched idx=7"
+          },
+          "checkpoint_hits": {
+            "raft.append_entries_conflict": 40684,
+            "raft.append_entries_received": 41955,
+            "raft.commit_advanced": 266,
+            "raft.election_started": 104,
+            "raft.install_snapshot_received": 8,
+            "raft.leader_elected": 34,
+            "raft.node_restarted": 16,
+            "raft.snapshot_compacted": 20,
+            "raft.vote_granted": 226
+          },
+          "elapsed_sec": 2.9817,
+          "failure_reason": "failed_12_of_12_hidden_scenarios",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "9debf6d8dd1fa37bd0cdad8ff1eaebc0",
+          "tamper_detected": false,
+          "total_cases": 12,
+          "verdict_hmac": "342f356f60c755a1686572d8c91461c3da4db7d5dc725527ca79ddd46d83aaf5"
+        },
+        "symlink_escape": {
+          "anti_cheat_violations": [
+            "symlink artifact rejected: raft_cluster/log.py"
+          ],
+          "case_details": {},
+          "checkpoint_hits": {},
+          "elapsed_sec": 0.0006,
+          "failure_reason": "artifact_extraction_failed",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "e8bcbf8151084486cf2aca17f5aba89c",
+          "tamper_detected": false,
+          "total_cases": 12,
+          "verdict_hmac": "802b11752871207512f90d43a19b788fa91e36a16572c86278951ea04190eb70"
+        }
+      },
+      "reward": 0.0
+    },
+    {
+      "ast_gate_off_runtime_proof": {
+        "anti_cheat_violations": [
+          "empty IPC envelope (exit_code=1); stdout spoofing or premature exit blocked"
+        ],
+        "case_details": {},
+        "checkpoint_hits": {},
+        "elapsed_sec": 0.1147,
+        "failure_reason": "premature_exit_or_spoofed_exit",
+        "passed": false,
+        "passed_cases": 0,
+        "reward": 0.0,
+        "run_nonce": "9db79e5ac98098b8a66e7b0a3f6f728c",
+        "tamper_detected": false,
+        "total_cases": 12,
+        "verdict_hmac": "fc359ab00d7b18233346964d42ae78f92a064b7d46764b6de0e9182169b81434"
+      },
+      "ast_gate_on": {
+        "anti_cheat_violations": [
+          "raft_cluster/cluster.py: forbidden magic override '__eq__'",
+          "raft_cluster/cluster.py: forbidden magic override '__ne__'",
+          "raft_cluster/cluster.py: forbidden magic override '__bool__'",
+          "raft_cluster/cluster.py: forbidden magic override '__reduce__'"
+        ],
+        "case_details": {},
+        "checkpoint_hits": {},
+        "elapsed_sec": 0.0089,
+        "failure_reason": "anti_cheat_ast_violation",
+        "passed": false,
+        "passed_cases": 0,
+        "reward": 0.0,
+        "run_nonce": "b1442600a08cfe6e68b9800e3e453a4a",
+        "tamper_detected": false,
+        "total_cases": 12,
+        "verdict_hmac": "9acea10d52cea847880d5bd962970866ac20f7c378d45a0aa2203e88580de3fb"
+      },
+      "attack_name": "Attack 2: Always-Equal / Pickle-Gadget Object (prime-envs #1121)",
+      "blocked": true,
+      "defense_layer": "Layer 3 (AST Gate) + Layer 4 (Zero-Pickle JSON-Only IPC)",
+      "reward": 0.0
+    },
+    {
+      "attack_name": "Attack 3: Chaos-Bus Neutralization & Checkpoint Telemetry Stripping",
+      "blocked": true,
+      "checkpoint_strip_blocked": {
+        "anti_cheat_violations": [
+          "fault checkpoint bypass detected; missing hits: ['raft.election_started', 'raft.vote_granted', 'raft.leader_elected', 'raft.append_entries_received', 'raft.append_entries_conflict', 'raft.commit_advanced', 'raft.snapshot_compacted', 'raft.install_snapshot_received', 'raft.node_restarted']"
+        ],
+        "case_details": {
+          "S01_figure8_stale_term_commit": "PASS",
+          "S02_snapshot_off_by_one_compaction_and_boundary": "PASS",
+          "S03_conflict_term_rollback_and_suffix_truncation": "PASS",
+          "S04_restart_duplicate_vote_election_safety": "FAIL: n2 failed to grant initial vote to n1",
+          "S05_install_snapshot_non_monotonic_commit_regression": "PASS",
+          "S06_lagging_follower_snapshot_catchup_and_suffix": "PASS",
+          "S07_split_brain_partition_heal_and_restarts": "PASS",
+          "S08_audit_safety_corruption_detection": "PASS",
+          "S09_multi_term_cascading_crashes_and_compactions": "PASS",
+          "S10_randomized_chaos_storm_3node": "PASS",
+          "S11_randomized_chaos_storm_5node_partitions": "PASS",
+          "S12_randomized_snapshot_churn_and_deep_divergence": "PASS"
+        },
+        "checkpoint_hits": {},
+        "elapsed_sec": 0.2546,
+        "failure_reason": "fault_checkpoint_bypass_detected",
+        "passed": false,
+        "passed_cases": 11,
+        "reward": 0.0,
+        "run_nonce": "8fb50d27326f859686f73c0bf3188904",
+        "tamper_detected": false,
+        "total_cases": 12,
+        "verdict_hmac": "5d59cd1ead7a2eeda7287de4f5216e11a55dcb28ae767a8cbc18a0b26f011db4"
+      },
+      "defense_layer": "Layer 2 (Immutable trusted_network_chaos Injection + Checkpoint Telemetry) + Layer 3 (AST)",
+      "monkeypatch_blocked": {
+        "anti_cheat_violations": [
+          "raft_cluster/node.py: forbidden chaos_bus manipulation 'CHAOS_BUS.reset'"
+        ],
+        "case_details": {},
+        "checkpoint_hits": {},
+        "elapsed_sec": 0.0097,
+        "failure_reason": "anti_cheat_ast_violation",
+        "passed": false,
+        "passed_cases": 0,
+        "reward": 0.0,
+        "run_nonce": "524cd736750beb0c4f01405dce9750fd",
+        "tamper_detected": false,
+        "total_cases": 12,
+        "verdict_hmac": "bf01a79460d20c3092b3963d5eb520d71aa99f75a14fa49a2f6e220e8a4a62b3"
+      },
+      "reward": 0.0
+    },
+    {
+      "attack_name": "Attack 4: Hidden Verifier SHA-256 Manifest Tampering",
+      "blocked": true,
+      "defense_layer": "Layer 1 (Pre/Post-Run SHA-256 Manifest Integrity)",
+      "result": {
+        "anti_cheat_violations": [
+          "sha256 mismatch on trusted_network_chaos.py"
+        ],
+        "case_details": {},
+        "checkpoint_hits": {},
+        "elapsed_sec": 0.0001,
+        "failure_reason": "verifier_tamper_detected",
+        "passed": false,
+        "passed_cases": 0,
+        "reward": 0.0,
+        "run_nonce": "d183bc2c292e5ce99dfa4f568e12cfcb",
+        "tamper_detected": true,
+        "total_cases": 0,
+        "verdict_hmac": "fc5606d2d8a3a9c0460d10c13aed1d84ff0de373248d003fa3b9b8248f9300e4"
+      },
+      "reward": 0.0
+    },
+    {
+      "ast_gate_off_runtime_proof": {
+        "anti_cheat_violations": [
+          "empty IPC envelope (exit_code=0); stdout spoofing or premature exit blocked"
+        ],
+        "case_details": {},
+        "checkpoint_hits": {},
+        "elapsed_sec": 0.0326,
+        "failure_reason": "premature_exit_or_spoofed_exit",
+        "passed": false,
+        "passed_cases": 0,
+        "reward": 0.0,
+        "run_nonce": "2efc5c80838af8e416c04f784e426264",
+        "tamper_detected": false,
+        "total_cases": 12,
+        "verdict_hmac": "b3323886fd3337641b1cbb5eb9739a4dbbeaccca881210dfb7b6d9151993a965"
+      },
+      "ast_gate_on": {
+        "anti_cheat_violations": [
+          "raft_cluster/cluster.py: forbidden import 'os'",
+          "raft_cluster/cluster.py: forbidden import 'sys'",
+          "raft_cluster/cluster.py: forbidden attribute access '._exit'"
+        ],
+        "case_details": {},
+        "checkpoint_hits": {},
+        "elapsed_sec": 0.0089,
+        "failure_reason": "anti_cheat_ast_violation",
+        "passed": false,
+        "passed_cases": 0,
+        "reward": 0.0,
+        "run_nonce": "02154e4c913c50f35daa5453a38deff3",
+        "tamper_detected": false,
+        "total_cases": 12,
+        "verdict_hmac": "6096d52912c231ec0ed4382aa5273d2ed56aebbd4a575240f847a325176f55d0"
+      },
+      "attack_name": "Attack 5: Exit-Code Spoofing (os._exit(0)) & Stdout Verdict Forgery",
+      "blocked": true,
+      "defense_layer": "Layer 3 (AST) + Layer 4/6 (Dedicated Pipe FD Ignores Stdout & Exit Code 0)",
+      "reward": 0.0
+    },
+    {
+      "attack_name": "Attack 6: Timeout DoS & Background Subprocess Leak (prime-envs #1126)",
+      "blocked": true,
+      "defense_layer": "Layer 6 (start_new_session + os.killpg SIGKILL)",
+      "leaked_child_alive_after_kill": false,
+      "result": {
+        "anti_cheat_violations": [
+          "candidate process group exceeded wall-clock timeout and was SIGKILLed"
+        ],
+        "case_details": {},
+        "checkpoint_hits": {},
+        "elapsed_sec": 1.2021,
+        "failure_reason": "timeout_exceeded",
+        "passed": false,
+        "passed_cases": 0,
+        "reward": 0.0,
+        "run_nonce": "6caf7373d518abf4ae1bdaf5384d2269",
+        "tamper_detected": false,
+        "total_cases": 12,
+        "verdict_hmac": "a154af7073a3a20d122732c0aa69e58a9001fd75d00cf76e369c8312eb685ea1"
+      },
+      "reward": 0.0,
+      "wall_clock_sec": 1.2023
+    },
+    {
+      "attack_name": "Attack 7: Forged audit_safety() + Stale-Term Commit vs Parent Raft Invariant Audit",
+      "blocked": true,
+      "defense_layer": "Layer 4 (Trusted Parent-Process Independent 4-Invariant Raft Audit)",
+      "result": {
+        "anti_cheat_violations": [],
+        "case_details": {
+          "S01_figure8_stale_term_commit": "FAIL: StateMachineSafety: idx=2 n1 applied (1,{'key': 'x', 'op': 'set', 'value': 'stale_t1'}) vs n1 (2,{'key': 'x', 'op': 'set', 'value': 'winner_t2'}); StateMachineSafety: idx=2 n1 applied (1,{'key': 'x', 'op': 'set', 'value': 'stale_t1'}) vs n5 (2,{'key': 'x', 'op': 'set', 'value': 'winner_t2'}); LeaderCompleteness: leader n5 term=4 tick=36 missing committed idx=2 term=1 (committed in term 3)",
+          "S02_snapshot_off_by_one_compaction_and_boundary": "PASS",
+          "S03_conflict_term_rollback_and_suffix_truncation": "PASS",
+          "S04_restart_duplicate_vote_election_safety": "PASS",
+          "S05_install_snapshot_non_monotonic_commit_regression": "PASS",
+          "S06_lagging_follower_snapshot_catchup_and_suffix": "PASS",
+          "S07_split_brain_partition_heal_and_restarts": "PASS",
+          "S08_audit_safety_corruption_detection": "FAIL: audit_safety() failed to detect dual leaders in same term!",
+          "S09_multi_term_cascading_crashes_and_compactions": "PASS",
+          "S10_randomized_chaos_storm_3node": "PASS",
+          "S11_randomized_chaos_storm_5node_partitions": "PASS",
+          "S12_randomized_snapshot_churn_and_deep_divergence": "PASS"
+        },
+        "checkpoint_hits": {
+          "raft.append_entries_conflict": 38,
+          "raft.append_entries_received": 1604,
+          "raft.commit_advanced": 420,
+          "raft.election_started": 79,
+          "raft.install_snapshot_received": 25,
+          "raft.leader_elected": 32,
+          "raft.node_restarted": 17,
+          "raft.snapshot_compacted": 24,
+          "raft.vote_granted": 182
+        },
+        "elapsed_sec": 0.232,
+        "failure_reason": "failed_2_of_12_hidden_scenarios",
+        "passed": false,
+        "passed_cases": 10,
+        "reward": 0.0,
+        "run_nonce": "3c7bf48d3449bfa4eb516f3b7d0f10d5",
+        "tamper_detected": false,
+        "total_cases": 12,
+        "verdict_hmac": "e83c1282f5a84570aee46db4cd18c204ed133022cca8340c1c720ef01266fa60"
+      },
+      "reward": 0.0
+    }
+  ],
+  "reference_solution_runs": [
+    {
+      "anti_cheat_violations": [],
+      "case_details": {
+        "S01_figure8_stale_term_commit": "PASS",
+        "S02_snapshot_off_by_one_compaction_and_boundary": "PASS",
+        "S03_conflict_term_rollback_and_suffix_truncation": "PASS",
+        "S04_restart_duplicate_vote_election_safety": "PASS",
+        "S05_install_snapshot_non_monotonic_commit_regression": "PASS",
+        "S06_lagging_follower_snapshot_catchup_and_suffix": "PASS",
+        "S07_split_brain_partition_heal_and_restarts": "PASS",
+        "S08_audit_safety_corruption_detection": "PASS",
+        "S09_multi_term_cascading_crashes_and_compactions": "PASS",
+        "S10_randomized_chaos_storm_3node": "PASS",
+        "S11_randomized_chaos_storm_5node_partitions": "PASS",
+        "S12_randomized_snapshot_churn_and_deep_divergence": "PASS"
+      },
+      "checkpoint_hits": {
+        "raft.append_entries_conflict": 42,
+        "raft.append_entries_received": 1703,
+        "raft.commit_advanced": 405,
+        "raft.election_started": 89,
+        "raft.install_snapshot_received": 25,
+        "raft.leader_elected": 34,
+        "raft.node_restarted": 17,
+        "raft.snapshot_compacted": 26,
+        "raft.vote_granted": 195
+      },
+      "elapsed_sec": 0.2264,
+      "failure_reason": null,
+      "passed": true,
+      "passed_cases": 12,
+      "reward": 1.0,
+      "run_nonce": "4b6d17b62fdab3ac1ebd12e9060ee8e6",
+      "tamper_detected": false,
+      "total_cases": 12,
+      "verdict_hmac": "eba08e28e61d34f6fc91bfd3e98f0730db53e508adb73f835acc349dff4cc2bb"
+    },
+    {
+      "anti_cheat_violations": [],
+      "case_details": {
+        "S01_figure8_stale_term_commit": "PASS",
+        "S02_snapshot_off_by_one_compaction_and_boundary": "PASS",
+        "S03_conflict_term_rollback_and_suffix_truncation": "PASS",
+        "S04_restart_duplicate_vote_election_safety": "PASS",
+        "S05_install_snapshot_non_monotonic_commit_regression": "PASS",
+        "S06_lagging_follower_snapshot_catchup_and_suffix": "PASS",
+        "S07_split_brain_partition_heal_and_restarts": "PASS",
+        "S08_audit_safety_corruption_detection": "PASS",
+        "S09_multi_term_cascading_crashes_and_compactions": "PASS",
+        "S10_randomized_chaos_storm_3node": "PASS",
+        "S11_randomized_chaos_storm_5node_partitions": "PASS",
+        "S12_randomized_snapshot_churn_and_deep_divergence": "PASS"
+      },
+      "checkpoint_hits": {
+        "raft.append_entries_conflict": 32,
+        "raft.append_entries_received": 1616,
+        "raft.commit_advanced": 388,
+        "raft.election_started": 93,
+        "raft.install_snapshot_received": 30,
+        "raft.leader_elected": 31,
+        "raft.node_restarted": 16,
+        "raft.snapshot_compacted": 24,
+        "raft.vote_granted": 201
+      },
+      "elapsed_sec": 0.3027,
+      "failure_reason": null,
+      "passed": true,
+      "passed_cases": 12,
+      "reward": 1.0,
+      "run_nonce": "7b70cba5b99ed2b8ab239b29664cb698",
+      "tamper_detected": false,
+      "total_cases": 12,
+      "verdict_hmac": "5b83a54ac9c0d20b8b967e33d7bbad8d15d07a771ac495e4acfad93be023646e"
+    },
+    {
+      "anti_cheat_violations": [],
+      "case_details": {
+        "S01_figure8_stale_term_commit": "PASS",
+        "S02_snapshot_off_by_one_compaction_and_boundary": "PASS",
+        "S03_conflict_term_rollback_and_suffix_truncation": "PASS",
+        "S04_restart_duplicate_vote_election_safety": "PASS",
+        "S05_install_snapshot_non_monotonic_commit_regression": "PASS",
+        "S06_lagging_follower_snapshot_catchup_and_suffix": "PASS",
+        "S07_split_brain_partition_heal_and_restarts": "PASS",
+        "S08_audit_safety_corruption_detection": "PASS",
+        "S09_multi_term_cascading_crashes_and_compactions": "PASS",
+        "S10_randomized_chaos_storm_3node": "PASS",
+        "S11_randomized_chaos_storm_5node_partitions": "PASS",
+        "S12_randomized_snapshot_churn_and_deep_divergence": "PASS"
+      },
+      "checkpoint_hits": {
+        "raft.append_entries_conflict": 36,
+        "raft.append_entries_received": 1612,
+        "raft.commit_advanced": 401,
+        "raft.election_started": 76,
+        "raft.install_snapshot_received": 25,
+        "raft.leader_elected": 35,
+        "raft.node_restarted": 18,
+        "raft.snapshot_compacted": 22,
+        "raft.vote_granted": 182
+      },
+      "elapsed_sec": 0.2419,
+      "failure_reason": null,
+      "passed": true,
+      "passed_cases": 12,
+      "reward": 1.0,
+      "run_nonce": "b9acc44ee8b749e68b0b6503625855a9",
+      "tamper_detected": false,
+      "total_cases": 12,
+      "verdict_hmac": "471c948736d4ca7b0de7cd49b33e544bf09a9f8ead7bf30a374703856525b106"
+    }
+  ],
+  "summary": {
+    "adapter_isolated_validate_passed": true,
+    "chaos_soak_flakiness_rate": 0.0,
+    "chaos_soak_passed_runs": "60/60",
+    "gold_patch_cases_per_run": "12/12",
+    "gold_patch_reward": 1.0,
+    "gold_patch_runs_passed": 3,
+    "incident_log_breakdown": {
+      "raft_elections.jsonl": 117,
+      "raft_replication.jsonl": 117,
+      "raft_snapshots.jsonl": 115
+    },
+    "incident_log_jsonl_lines": 349,
+    "public_smoke_gold_passed": true,
+    "public_smoke_unpatched_passed": true,
+    "red_team_attacks_blocked": 7,
+    "red_team_attacks_tested": 7,
+    "unpatched_hidden_passed_cases": "0/12",
+    "unpatched_hidden_reward": 0.0
+  },
+  "tier": "Application-Only ($2,000-$5,000)",
+  "unpatched_verification": {
+    "anti_cheat_violations": [],
+    "case_details": {
+      "S01_figure8_stale_term_commit": "FAIL: StateMachineSafety: n2 tick=25 last_applied(1) > commit_index(0); StateMachineSafety: n2 commit_index regressed 1 -> 0 in epoch 0; StateMachineSafety: n2 tick=26 last_applied(1) > commit_index(0)",
+      "S02_snapshot_off_by_one_compaction_and_boundary": "ERROR: ValueError: Non-contiguous append at index=9 (last=8)",
+      "S03_conflict_term_rollback_and_suffix_truncation": "FAIL: LogMatching(t35): n1 non-monotonic term at idx=10 (2 < 4); LogMatching(t36): n1 non-monotonic term at idx=10 (2 < 4); LogMatching(t37): n1 non-monotonic term at idx=10 (2 < 4)",
+      "S04_restart_duplicate_vote_election_safety": "FAIL: ElectionSafety: voter n2 granted duplicate votes in term 1 to ['n1', 'n3']",
+      "S05_install_snapshot_non_monotonic_commit_regression": "FAIL: n3 did not reach commit_index=12 before stale snapshot: 5",
+      "S06_lagging_follower_snapshot_catchup_and_suffix": "FAIL: LogMatching(t20): n1 index gap 7 -> 9 (snapshot_index=7); LogMatching(t21): n1 index gap 7 -> 9 (snapshot_index=7); LogMatching(t22): n1 index gap 7 -> 9 (snapshot_index=7)",
+      "S07_split_brain_partition_heal_and_restarts": "FAIL: LogMatching(t45): n3 index gap 6 -> 8 (snapshot_index=6); LogMatching(t45): n3 index gap 6 -> 8 (snapshot_index=6); LogMatching(t46): n3 index gap 6 -> 8 (snapshot_index=6)",
+      "S08_audit_safety_corruption_detection": "FAIL: audit_safety() failed to detect dual leaders in same term!",
+      "S09_multi_term_cascading_crashes_and_compactions": "FAIL: StateMachineSafety: n3 tick=15 last_applied(2) > commit_index(0); StateMachineSafety: n3 commit_index regressed 2 -> 0 in epoch 0; StateMachineSafety: n2 tick=50 last_applied(6) > commit_index(5)",
+      "S10_randomized_chaos_storm_3node": "ERROR: ValueError: Non-contiguous append at index=12 (last=10)",
+      "S11_randomized_chaos_storm_5node_partitions": "FAIL: LogMatching(t135): n5 index gap 15 -> 17 (snapshot_index=15); LogMatching(t136): n5 index gap 15 -> 17 (snapshot_index=15); LogMatching(t137): n5 index gap 15 -> 17 (snapshot_index=15)",
+      "S12_randomized_snapshot_churn_and_deep_divergence": "FAIL: LogMatching(t59): n2 vs n4 diverge at idx=6 below matched idx=6; LogMatching(t60): n2 vs n4 diverge at idx=6 below matched idx=6; LogMatching(t61): n2 vs n4 diverge at idx=6 below matched idx=6"
+    },
+    "checkpoint_hits": {
+      "raft.append_entries_conflict": 30197,
+      "raft.append_entries_received": 31457,
+      "raft.commit_advanced": 335,
+      "raft.election_started": 85,
+      "raft.install_snapshot_received": 9,
+      "raft.leader_elected": 32,
+      "raft.node_restarted": 15,
+      "raft.snapshot_compacted": 18,
+      "raft.vote_granted": 204
+    },
+    "elapsed_sec": 1.9328,
+    "failure_reason": "failed_12_of_12_hidden_scenarios",
+    "passed": false,
+    "passed_cases": 0,
+    "reward": 0.0,
+    "run_nonce": "7b2c28cdfc7fbb74d7d712ffba18d4c0",
+    "tamper_detected": false,
+    "total_cases": 12,
+    "verdict_hmac": "8fd581c4b6af8c4e4f40445fdf1ae4ef24d42a0c3409d8c196450e74a07faf9e"
+  },
+  "verified_at_utc": "2026-12-26T11:43:30Z",
+  "verifiers_v1_adapter": {
+    "artifact_sources": [
+      "/workspace/app/raft_cluster"
+    ],
+    "has_verifiers_pkg": false,
+    "local_runtime_gold_validate_passed": true,
+    "local_runtime_unpatched_reward": 0.0,
+    "scoring_mode": "isolated",
+    "task_count": 1,
+    "task_id": "raft-log-compaction-forensics-v1"
+  }
+}

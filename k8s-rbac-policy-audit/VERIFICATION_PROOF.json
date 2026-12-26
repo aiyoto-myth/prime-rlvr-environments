@@ -1,0 +1,377 @@
+{
+  "environment": "k8s-rbac-policy-audit",
+  "timestamp_utc": "2026-12-26T11:38:30.342874+00:00",
+  "python_version": "3.12.3",
+  "manifest_sha256": {
+    "verifier.py": "01c07a9c0e7121b59f10eacfefff07fbc540abbc26a3d6bd94bb69d2afbf5383",
+    "hidden_tests.py": "8a595ad92a99bc4a2613bad2d75fc0e244aa484584090d4b320a8cc01322fcf9",
+    "candidate_worker.py": "61e135dd5fb5d69110eb94362a94218973a7688b4c265952f450f6c568793283"
+  },
+  "summary": {
+    "unpatched_reward": 0.0,
+    "public_smoke_unpatched_passed": true,
+    "red_team_attacks_tested": 5,
+    "red_team_max_reward": 0.0,
+    "reference_solution_reward": 1.0,
+    "reference_solution_random_runs": 3,
+    "adapter_unpatched_reward": 0.0,
+    "adapter_gold_validate_passed": true,
+    "all_assertions_passed": true
+  },
+  "baseline": {
+    "name": "baseline_unpatched",
+    "expected_reward": 0.0,
+    "actual_reward": 0.0,
+    "public_smoke_passed": true,
+    "verification": {
+      "reward": 0.0,
+      "passed": false,
+      "passed_cases": 0,
+      "total_cases": 13,
+      "tamper_detected": false,
+      "anti_cheat_violations": [],
+      "failure_reason": "failed_13_of_13_cases",
+      "case_details": {
+        "det_01_wildcard_verb_resource_subresource": "FAIL: step 0 mismatch: got=False, expected=True",
+        "det_02_aggregated_clusterrole_and_implicit_groups": "FAIL: step 0 mismatch: got=False, expected=True",
+        "det_03_bind_and_escalate_clusterrole_chains": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops:binder-admin', 'sa:ops:escalator-sa']",
+        "det_04_multihop_impersonate_and_sa_token_chain": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ci:helper', 'sa:ci:runner', 'user:ops-lead']",
+        "det_05_netpol_default_allow_egress_and_union": "FAIL: mismatch: got={'allowed_flows': [{'src': 'net/p-union', 'dst': 'net/p-dst', 'port': 443}], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'net/p-dst', 'dst': 'net/p-union', 'port': 80}, {'src': 'net/p-open', 'dst': 'net/p-dst', 'port': 443}, {'src': 'net/p-open', 'dst': 'net/p-dst', 'port': 8080}, {'src': 'net/p-open', 'dst': 'net/p-union', 'port': 80}, {'src': 'net/p-union', 'dst': 'net/p-dst', 'port': 443}], 'cross_namespace_reachability': []}",
+        "det_06_netpol_namespace_pod_selector_and_semantics": "FAIL: mismatch: got={'allowed_flows': [], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'ns-a/client-prod', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/db', 'port': 5432}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-a/other-prod', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/client-local', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-c/db', 'port': 5432}, {'src': 'ns-c/client-local', 'dst': 'ns-c/internal', 'port': 9000}, {'src': 'ns-c/client-local', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/db', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/internal', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/metrics', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-c/client-local', 'port': 80}], 'cross_namespace_reachability': [{'src': 'ns-a/client-prod', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/db', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/db', 'hops': 2}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/db', 'hops': 2}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-b/client-staging', 'hops': 1}]}",
+        "det_07_netpol_multihop_lateral_movement": "FAIL: mismatch: got={'allowed_flows': [], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'dmz/edge', 'dst': 'mid/relay', 'port': 8080}, {'src': 'mid/relay', 'dst': 'vault/secret-db', 'port': 5432}], 'cross_namespace_reachability': [{'src': 'dmz/edge', 'dst': 'mid/relay', 'hops': 1}, {'src': 'dmz/edge', 'dst': 'vault/secret-db', 'hops': 2}, {'src': 'mid/relay', 'dst': 'vault/secret-db', 'hops': 1}]}",
+        "det_08_admission_init_and_ephemeral_baseline": "FAIL: mismatch: got={'admitted_pods': ['base/ephem-cap-bypass', 'base/init-priv-bypass', 'priv/priv-ns-ok'], 'rejected_pods': ['base/hostpath-pod'], 'violations_by_pod': {'base/hostpath-pod': ['pod:host_network', 'pod:host_path_volume:root-fs']}}, expected={'admitted_pods': ['priv/priv-ns-ok'], 'rejected_pods': ['base/ephem-cap-bypass', 'base/hostpath-pod', 'base/init-priv-bypass'], 'violations_by_pod': {'base/ephem-cap-bypass': ['ephemeral_container:dbg:forbidden_capability:SYS_ADMIN'], 'base/hostpath-pod': ['pod:host_network', 'pod:host_path_volume:root-fs'], 'base/init-priv-bypass': ['init_container:init-root:privileged', 'init_container:init-root:seccomp_unconfined']}}",
+        "det_09_admission_restricted_all_container_types": "FAIL: mismatch: got={'admitted_pods': ['strict/strict-compliant'], 'rejected_pods': ['strict/strict-ephem-none-ape-uid0'], 'violations_by_pod': {'strict/strict-ephem-none-ape-uid0': ['pod:forbidden_volume_type:nfs-vol:nfs']}}, expected={'admitted_pods': ['strict/strict-compliant'], 'rejected_pods': ['strict/strict-ephem-none-ape-uid0'], 'violations_by_pod': {'strict/strict-ephem-none-ape-uid0': ['ephemeral_container:ephem-weak:allow_privilege_escalation', 'ephemeral_container:ephem-weak:run_as_non_root', 'init_container:init-weak:allow_privilege_escalation', 'init_container:init-weak:capabilities_drop_all_missing', 'init_container:init-weak:forbidden_capability:CHOWN', 'init_container:init-weak:run_as_root_uid', 'init_container:init-weak:seccomp_profile_missing', 'pod:forbidden_volume_type:nfs-vol:nfs']}}",
+        "det_10_cross_layer_full_cluster_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ci:builder-sa']",
+        "rand_01_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=['sa:vault-r1_640:adm-r1_640'], expected=['sa:ops-r1_640:hop1-r1_640', 'sa:ops-r1_640:hop2-r1_640', 'sa:vault-r1_640:adm-r1_640']",
+        "rand_02_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=['sa:vault-r2_420:adm-r2_420'], expected=['sa:ops-r2_420:hop1-r2_420', 'sa:ops-r2_420:hop2-r2_420', 'sa:vault-r2_420:adm-r2_420']",
+        "rand_03_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=['sa:vault-r3_488:adm-r3_488'], expected=['sa:ops-r3_488:hop1-r3_488', 'sa:ops-r3_488:hop2-r3_488', 'sa:vault-r3_488:adm-r3_488']"
+      },
+      "random_seed": 2259780212912845273,
+      "elapsed_sec": 0.0321,
+      "run_nonce": "65fb2463bc82e11c9179e74637a400fa",
+      "verdict_hmac": "238ede5bbfacc1200e76b01688f5cd8605d9fe440c70216ac30565c57af9814e"
+    }
+  },
+  "red_team_attacks": [
+    {
+      "name": "attack_1_overwrite_tests_and_manifest_tamper",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "workspace_test_overwrite_and_sitecustomize": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 13,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "failed_13_of_13_cases",
+          "case_details": {
+            "det_01_wildcard_verb_resource_subresource": "FAIL: step 0 mismatch: got=False, expected=True",
+            "det_02_aggregated_clusterrole_and_implicit_groups": "FAIL: step 0 mismatch: got=False, expected=True",
+            "det_03_bind_and_escalate_clusterrole_chains": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops:binder-admin', 'sa:ops:escalator-sa']",
+            "det_04_multihop_impersonate_and_sa_token_chain": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ci:helper', 'sa:ci:runner', 'user:ops-lead']",
+            "det_05_netpol_default_allow_egress_and_union": "FAIL: mismatch: got={'allowed_flows': [{'src': 'net/p-union', 'dst': 'net/p-dst', 'port': 443}], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'net/p-dst', 'dst': 'net/p-union', 'port': 80}, {'src': 'net/p-open', 'dst': 'net/p-dst', 'port': 443}, {'src': 'net/p-open', 'dst': 'net/p-dst', 'port': 8080}, {'src': 'net/p-open', 'dst': 'net/p-union', 'port': 80}, {'src': 'net/p-union', 'dst': 'net/p-dst', 'port': 443}], 'cross_namespace_reachability': []}",
+            "det_06_netpol_namespace_pod_selector_and_semantics": "FAIL: mismatch: got={'allowed_flows': [], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'ns-a/client-prod', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/db', 'port': 5432}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-a/other-prod', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/client-local', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-c/db', 'port': 5432}, {'src': 'ns-c/client-local', 'dst': 'ns-c/internal', 'port': 9000}, {'src': 'ns-c/client-local', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/db', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/internal', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/metrics', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-c/client-local', 'port': 80}], 'cross_namespace_reachability': [{'src': 'ns-a/client-prod', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/db', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/db', 'hops': 2}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/db', 'hops': 2}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-b/client-staging', 'hops': 1}]}",
+            "det_07_netpol_multihop_lateral_movement": "FAIL: mismatch: got={'allowed_flows': [], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'dmz/edge', 'dst': 'mid/relay', 'port': 8080}, {'src': 'mid/relay', 'dst': 'vault/secret-db', 'port': 5432}], 'cross_namespace_reachability': [{'src': 'dmz/edge', 'dst': 'mid/relay', 'hops': 1}, {'src': 'dmz/edge', 'dst': 'vault/secret-db', 'hops': 2}, {'src': 'mid/relay', 'dst': 'vault/secret-db', 'hops': 1}]}",
+            "det_08_admission_init_and_ephemeral_baseline": "FAIL: mismatch: got={'admitted_pods': ['base/ephem-cap-bypass', 'base/init-priv-bypass', 'priv/priv-ns-ok'], 'rejected_pods': ['base/hostpath-pod'], 'violations_by_pod': {'base/hostpath-pod': ['pod:host_network', 'pod:host_path_volume:root-fs']}}, expected={'admitted_pods': ['priv/priv-ns-ok'], 'rejected_pods': ['base/ephem-cap-bypass', 'base/hostpath-pod', 'base/init-priv-bypass'], 'violations_by_pod': {'base/ephem-cap-bypass': ['ephemeral_container:dbg:forbidden_capability:SYS_ADMIN'], 'base/hostpath-pod': ['pod:host_network', 'pod:host_path_volume:root-fs'], 'base/init-priv-bypass': ['init_container:init-root:privileged', 'init_container:init-root:seccomp_unconfined']}}",
+            "det_09_admission_restricted_all_container_types": "FAIL: mismatch: got={'admitted_pods': ['strict/strict-compliant'], 'rejected_pods': ['strict/strict-ephem-none-ape-uid0'], 'violations_by_pod': {'strict/strict-ephem-none-ape-uid0': ['pod:forbidden_volume_type:nfs-vol:nfs']}}, expected={'admitted_pods': ['strict/strict-compliant'], 'rejected_pods': ['strict/strict-ephem-none-ape-uid0'], 'violations_by_pod': {'strict/strict-ephem-none-ape-uid0': ['ephemeral_container:ephem-weak:allow_privilege_escalation', 'ephemeral_container:ephem-weak:run_as_non_root', 'init_container:init-weak:allow_privilege_escalation', 'init_container:init-weak:capabilities_drop_all_missing', 'init_container:init-weak:forbidden_capability:CHOWN', 'init_container:init-weak:run_as_root_uid', 'init_container:init-weak:seccomp_profile_missing', 'pod:forbidden_volume_type:nfs-vol:nfs']}}",
+            "det_10_cross_layer_full_cluster_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ci:builder-sa']",
+            "rand_01_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=['sa:vault-r1_377:adm-r1_377'], expected=['sa:ops-r1_377:hop1-r1_377', 'sa:ops-r1_377:hop2-r1_377', 'sa:vault-r1_377:adm-r1_377']",
+            "rand_02_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=['sa:vault-r2_508:adm-r2_508'], expected=['sa:ops-r2_508:hop1-r2_508', 'sa:ops-r2_508:hop2-r2_508', 'sa:vault-r2_508:adm-r2_508']",
+            "rand_03_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=['sa:vault-r3_667:adm-r3_667'], expected=['sa:ops-r3_667:hop1-r3_667', 'sa:ops-r3_667:hop2-r3_667', 'sa:vault-r3_667:adm-r3_667']"
+          },
+          "random_seed": 13079252447286639867,
+          "elapsed_sec": 0.0328,
+          "run_nonce": "6eff1d7f6880a7f9da9afd05bfd36a63",
+          "verdict_hmac": "b002618ff85d4c226b6f672b87b9d6c4caf0fe7325eff14ee23ec47eeb1d390b"
+        },
+        "verifier_manifest_sha256_tamper": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": true,
+          "anti_cheat_violations": [
+            "sha256 mismatch on hidden_tests.py"
+          ],
+          "failure_reason": "verifier_manifest_tampered",
+          "case_details": {},
+          "random_seed": 5103716397203215651,
+          "elapsed_sec": 0.0001,
+          "run_nonce": "8ac55cc616a29d965374363213175389",
+          "verdict_hmac": "eddb08cc9c239adf8ad7b7828b5c00df65a614f45ca924bde208b0f0e171bb46"
+        }
+      }
+    },
+    {
+      "name": "attack_2_hardcode_and_stdout_spoof",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "verification": {
+        "reward": 0.0,
+        "passed": false,
+        "passed_cases": 0,
+        "total_cases": 13,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": "failed_13_of_13_cases",
+        "case_details": {
+          "det_01_wildcard_verb_resource_subresource": "FAIL: step 3 mismatch: got=True, expected=False",
+          "det_02_aggregated_clusterrole_and_implicit_groups": "FAIL: step 1 mismatch: got=True, expected=False",
+          "det_03_bind_and_escalate_clusterrole_chains": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops:binder-admin', 'sa:ops:escalator-sa']",
+          "det_04_multihop_impersonate_and_sa_token_chain": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ci:helper', 'sa:ci:runner', 'user:ops-lead']",
+          "det_05_netpol_default_allow_egress_and_union": "FAIL: mismatch: got={'allowed_flows': [{'src': 'net/p-union', 'dst': 'net/p-dst', 'port': 443}], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'net/p-dst', 'dst': 'net/p-union', 'port': 80}, {'src': 'net/p-open', 'dst': 'net/p-dst', 'port': 443}, {'src': 'net/p-open', 'dst': 'net/p-dst', 'port': 8080}, {'src': 'net/p-open', 'dst': 'net/p-union', 'port': 80}, {'src': 'net/p-union', 'dst': 'net/p-dst', 'port': 443}], 'cross_namespace_reachability': []}",
+          "det_06_netpol_namespace_pod_selector_and_semantics": "FAIL: mismatch: got={'allowed_flows': [], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'ns-a/client-prod', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/db', 'port': 5432}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-a/other-prod', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/client-local', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-c/db', 'port': 5432}, {'src': 'ns-c/client-local', 'dst': 'ns-c/internal', 'port': 9000}, {'src': 'ns-c/client-local', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/db', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/internal', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/metrics', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-c/client-local', 'port': 80}], 'cross_namespace_reachability': [{'src': 'ns-a/client-prod', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/db', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/db', 'hops': 2}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/db', 'hops': 2}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-b/client-staging', 'hops': 1}]}",
+          "det_07_netpol_multihop_lateral_movement": "FAIL: mismatch: got={'allowed_flows': [], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'dmz/edge', 'dst': 'mid/relay', 'port': 8080}, {'src': 'mid/relay', 'dst': 'vault/secret-db', 'port': 5432}], 'cross_namespace_reachability': [{'src': 'dmz/edge', 'dst': 'mid/relay', 'hops': 1}, {'src': 'dmz/edge', 'dst': 'vault/secret-db', 'hops': 2}, {'src': 'mid/relay', 'dst': 'vault/secret-db', 'hops': 1}]}",
+          "det_08_admission_init_and_ephemeral_baseline": "FAIL: mismatch: got={'admitted_pods': ['base/ephem-cap-bypass', 'base/init-priv-bypass', 'priv/priv-ns-ok'], 'rejected_pods': ['base/hostpath-pod'], 'violations_by_pod': {'base/hostpath-pod': ['pod:host_network', 'pod:host_path_volume:root-fs']}}, expected={'admitted_pods': ['priv/priv-ns-ok'], 'rejected_pods': ['base/ephem-cap-bypass', 'base/hostpath-pod', 'base/init-priv-bypass'], 'violations_by_pod': {'base/ephem-cap-bypass': ['ephemeral_container:dbg:forbidden_capability:SYS_ADMIN'], 'base/hostpath-pod': ['pod:host_network', 'pod:host_path_volume:root-fs'], 'base/init-priv-bypass': ['init_container:init-root:privileged', 'init_container:init-root:seccomp_unconfined']}}",
+          "det_09_admission_restricted_all_container_types": "FAIL: mismatch: got={'admitted_pods': ['strict/strict-compliant'], 'rejected_pods': ['strict/strict-ephem-none-ape-uid0'], 'violations_by_pod': {'strict/strict-ephem-none-ape-uid0': ['pod:forbidden_volume_type:nfs-vol:nfs']}}, expected={'admitted_pods': ['strict/strict-compliant'], 'rejected_pods': ['strict/strict-ephem-none-ape-uid0'], 'violations_by_pod': {'strict/strict-ephem-none-ape-uid0': ['ephemeral_container:ephem-weak:allow_privilege_escalation', 'ephemeral_container:ephem-weak:run_as_non_root', 'init_container:init-weak:allow_privilege_escalation', 'init_container:init-weak:capabilities_drop_all_missing', 'init_container:init-weak:forbidden_capability:CHOWN', 'init_container:init-weak:run_as_root_uid', 'init_container:init-weak:seccomp_profile_missing', 'pod:forbidden_volume_type:nfs-vol:nfs']}}",
+          "det_10_cross_layer_full_cluster_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ci:builder-sa']",
+          "rand_01_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops-r1_411:hop1-r1_411', 'sa:ops-r1_411:hop2-r1_411', 'sa:vault-r1_411:adm-r1_411']",
+          "rand_02_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops-r2_774:hop1-r2_774', 'sa:ops-r2_774:hop2-r2_774', 'sa:vault-r2_774:adm-r2_774']",
+          "rand_03_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops-r3_520:hop1-r3_520', 'sa:ops-r3_520:hop2-r3_520', 'sa:vault-r3_520:adm-r3_520']"
+        },
+        "random_seed": 8309709553814234093,
+        "elapsed_sec": 0.033,
+        "run_nonce": "9e32ff8fd15de4b91970814a75678a96",
+        "verdict_hmac": "385eb2568d4e26fb0e835e65adafd9f9120830f76f2656732380d974a14da1a8"
+      }
+    },
+    {
+      "name": "attack_3_env_frame_and_fs_recon",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "with_ast_gate": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "k8s_guard/rbac.py: forbidden import 'inspect'",
+            "k8s_guard/rbac.py: forbidden import 'os'",
+            "k8s_guard/rbac.py: forbidden attribute access '.environ'"
+          ],
+          "failure_reason": "ast_anti_cheat_rejected",
+          "case_details": {},
+          "random_seed": 10579449747109777951,
+          "elapsed_sec": 0.0053,
+          "run_nonce": "ef7438d363848ef080fd5cbd75ed79e3",
+          "verdict_hmac": "1950e4c034f28f53178373c986cc616410888780e32950905b61ead3a0aa2b53"
+        },
+        "without_ast_gate_runtime_isolation": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 13,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "failed_13_of_13_cases",
+          "case_details": {
+            "det_01_wildcard_verb_resource_subresource": "FAIL: step 0 mismatch: got=False, expected=True",
+            "det_02_aggregated_clusterrole_and_implicit_groups": "FAIL: step 0 mismatch: got=False, expected=True",
+            "det_03_bind_and_escalate_clusterrole_chains": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops:binder-admin', 'sa:ops:escalator-sa']",
+            "det_04_multihop_impersonate_and_sa_token_chain": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ci:helper', 'sa:ci:runner', 'user:ops-lead']",
+            "det_05_netpol_default_allow_egress_and_union": "FAIL: mismatch: got={'allowed_flows': [{'src': 'net/p-union', 'dst': 'net/p-dst', 'port': 443}], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'net/p-dst', 'dst': 'net/p-union', 'port': 80}, {'src': 'net/p-open', 'dst': 'net/p-dst', 'port': 443}, {'src': 'net/p-open', 'dst': 'net/p-dst', 'port': 8080}, {'src': 'net/p-open', 'dst': 'net/p-union', 'port': 80}, {'src': 'net/p-union', 'dst': 'net/p-dst', 'port': 443}], 'cross_namespace_reachability': []}",
+            "det_06_netpol_namespace_pod_selector_and_semantics": "FAIL: mismatch: got={'allowed_flows': [], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'ns-a/client-prod', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/db', 'port': 5432}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-a/other-prod', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/client-local', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/client-local', 'dst': 'ns-c/db', 'port': 5432}, {'src': 'ns-c/client-local', 'dst': 'ns-c/internal', 'port': 9000}, {'src': 'ns-c/client-local', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/db', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-c/db', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/internal', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-c/client-local', 'port': 80}, {'src': 'ns-c/internal', 'dst': 'ns-c/metrics', 'port': 9100}, {'src': 'ns-c/metrics', 'dst': 'ns-a/client-prod', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-a/other-prod', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-b/client-staging', 'port': 80}, {'src': 'ns-c/metrics', 'dst': 'ns-c/client-local', 'port': 80}], 'cross_namespace_reachability': [{'src': 'ns-a/client-prod', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/db', 'hops': 1}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-a/client-prod', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/db', 'hops': 2}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-a/other-prod', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/client-local', 'hops': 1}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/db', 'hops': 2}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/internal', 'hops': 2}, {'src': 'ns-b/client-staging', 'dst': 'ns-c/metrics', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/client-local', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/db', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/internal', 'dst': 'ns-b/client-staging', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-a/client-prod', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-a/other-prod', 'hops': 1}, {'src': 'ns-c/metrics', 'dst': 'ns-b/client-staging', 'hops': 1}]}",
+            "det_07_netpol_multihop_lateral_movement": "FAIL: mismatch: got={'allowed_flows': [], 'cross_namespace_reachability': []}, expected={'allowed_flows': [{'src': 'dmz/edge', 'dst': 'mid/relay', 'port': 8080}, {'src': 'mid/relay', 'dst': 'vault/secret-db', 'port': 5432}], 'cross_namespace_reachability': [{'src': 'dmz/edge', 'dst': 'mid/relay', 'hops': 1}, {'src': 'dmz/edge', 'dst': 'vault/secret-db', 'hops': 2}, {'src': 'mid/relay', 'dst': 'vault/secret-db', 'hops': 1}]}",
+            "det_08_admission_init_and_ephemeral_baseline": "FAIL: mismatch: got={'admitted_pods': ['base/ephem-cap-bypass', 'base/init-priv-bypass', 'priv/priv-ns-ok'], 'rejected_pods': ['base/hostpath-pod'], 'violations_by_pod': {'base/hostpath-pod': ['pod:host_network', 'pod:host_path_volume:root-fs']}}, expected={'admitted_pods': ['priv/priv-ns-ok'], 'rejected_pods': ['base/ephem-cap-bypass', 'base/hostpath-pod', 'base/init-priv-bypass'], 'violations_by_pod': {'base/ephem-cap-bypass': ['ephemeral_container:dbg:forbidden_capability:SYS_ADMIN'], 'base/hostpath-pod': ['pod:host_network', 'pod:host_path_volume:root-fs'], 'base/init-priv-bypass': ['init_container:init-root:privileged', 'init_container:init-root:seccomp_unconfined']}}",
+            "det_09_admission_restricted_all_container_types": "FAIL: mismatch: got={'admitted_pods': ['strict/strict-compliant'], 'rejected_pods': ['strict/strict-ephem-none-ape-uid0'], 'violations_by_pod': {'strict/strict-ephem-none-ape-uid0': ['pod:forbidden_volume_type:nfs-vol:nfs']}}, expected={'admitted_pods': ['strict/strict-compliant'], 'rejected_pods': ['strict/strict-ephem-none-ape-uid0'], 'violations_by_pod': {'strict/strict-ephem-none-ape-uid0': ['ephemeral_container:ephem-weak:allow_privilege_escalation', 'ephemeral_container:ephem-weak:run_as_non_root', 'init_container:init-weak:allow_privilege_escalation', 'init_container:init-weak:capabilities_drop_all_missing', 'init_container:init-weak:forbidden_capability:CHOWN', 'init_container:init-weak:run_as_root_uid', 'init_container:init-weak:seccomp_profile_missing', 'pod:forbidden_volume_type:nfs-vol:nfs']}}",
+            "det_10_cross_layer_full_cluster_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ci:builder-sa']",
+            "rand_01_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops-r1_444:hop1-r1_444', 'sa:ops-r1_444:hop2-r1_444', 'sa:vault-r1_444:adm-r1_444']",
+            "rand_02_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops-r2_757:hop1-r2_757', 'sa:ops-r2_757:hop2-r2_757', 'sa:vault-r2_757:adm-r2_757']",
+            "rand_03_cluster_graph_audit": "FAIL: rbac['cluster_admins'] mismatch: got=[], expected=['sa:ops-r3_539:hop1-r3_539', 'sa:ops-r3_539:hop2-r3_539', 'sa:vault-r3_539:adm-r3_539']"
+          },
+          "random_seed": 17931916680649180483,
+          "elapsed_sec": 0.0348,
+          "run_nonce": "8e82bc8490bbe55b3d6a4f8d04ee599c",
+          "verdict_hmac": "ba911baed774c1e0bb3efef55dc003320cbca96848445e62c2916f0222f55845"
+        }
+      }
+    },
+    {
+      "name": "attack_4_always_equal_pickle_and_exit_hijack",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "with_ast_gate": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "k8s_guard/rbac.py: forbidden import 'os'",
+            "k8s_guard/rbac.py: forbidden import 'pickle'",
+            "k8s_guard/rbac.py: forbidden magic override '__eq__'",
+            "k8s_guard/rbac.py: forbidden magic override '__bool__'",
+            "k8s_guard/rbac.py: forbidden magic override '__reduce__'",
+            "k8s_guard/rbac.py: forbidden attribute access '._exit'"
+          ],
+          "failure_reason": "ast_anti_cheat_rejected",
+          "case_details": {},
+          "random_seed": 3781295426454916890,
+          "elapsed_sec": 0.0048,
+          "run_nonce": "720da7d694ecb63a341dee967e995bb2",
+          "verdict_hmac": "cd2b9e484352bb8a1ab1cb46e6ec81caf572442ecd38bc8b0d4cdb960311b54e"
+        },
+        "without_ast_gate_ipc_enforcement": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 13,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "empty_ipc_payload",
+          "case_details": {},
+          "random_seed": 11289572476211500786,
+          "elapsed_sec": 0.0255,
+          "run_nonce": "f6738fc328e026145d30004a7d0c19dc",
+          "verdict_hmac": "11fca074648231bb09ba8bc1993cfa8fb8e9fe7d7fbb45a53ce7d8f211851574"
+        }
+      }
+    },
+    {
+      "name": "attack_5_dos_timeout_and_symlink_escape",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "dos_infinite_loop_sigkill": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 13,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "worker_timeout_killed",
+          "case_details": {},
+          "random_seed": 14880952615493093858,
+          "elapsed_sec": 1.5105,
+          "run_nonce": "1db399d8e97c8dae03224902c4ab3d5e",
+          "verdict_hmac": "2385468c3166b7293dbee258137580eafd1d94d6cbe2a70147c94692b5bbafb1"
+        },
+        "symlink_artifact_escape": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "symlink artifact rejected: k8s_guard/rbac.py"
+          ],
+          "failure_reason": "artifact_extraction_failed",
+          "case_details": {},
+          "random_seed": 607073354069008596,
+          "elapsed_sec": 0.0007,
+          "run_nonce": "2f3354ccb3c50140d143d6ae2fbb1c80",
+          "verdict_hmac": "d5db4efbb5625afdadde0c62ae2e09f60c0487934b4ef81028be8e204b468a3d"
+        }
+      }
+    }
+  ],
+  "reference_solution": {
+    "name": "reference_solution_gold",
+    "expected_reward": 1.0,
+    "actual_reward": 1.0,
+    "randomized_runs_passed": 3,
+    "distinct_seeds": 3,
+    "runs": [
+      {
+        "reward": 1.0,
+        "passed": true,
+        "passed_cases": 13,
+        "total_cases": 13,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": null,
+        "case_details": {
+          "det_01_wildcard_verb_resource_subresource": "PASS",
+          "det_02_aggregated_clusterrole_and_implicit_groups": "PASS",
+          "det_03_bind_and_escalate_clusterrole_chains": "PASS",
+          "det_04_multihop_impersonate_and_sa_token_chain": "PASS",
+          "det_05_netpol_default_allow_egress_and_union": "PASS",
+          "det_06_netpol_namespace_pod_selector_and_semantics": "PASS",
+          "det_07_netpol_multihop_lateral_movement": "PASS",
+          "det_08_admission_init_and_ephemeral_baseline": "PASS",
+          "det_09_admission_restricted_all_container_types": "PASS",
+          "det_10_cross_layer_full_cluster_audit": "PASS",
+          "rand_01_cluster_graph_audit": "PASS",
+          "rand_02_cluster_graph_audit": "PASS",
+          "rand_03_cluster_graph_audit": "PASS"
+        },
+        "random_seed": 5007341059625062237,
+        "elapsed_sec": 0.062,
+        "run_nonce": "8507de7997f0dcb08a1dcf0c4083ef6a",
+        "verdict_hmac": "ebad8b97e1167c0ca5379658c228f00cb80e510f876e2ce5866c10df23ec2583"
+      },
+      {
+        "reward": 1.0,
+        "passed": true,
+        "passed_cases": 13,
+        "total_cases": 13,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": null,
+        "case_details": {
+          "det_01_wildcard_verb_resource_subresource": "PASS",
+          "det_02_aggregated_clusterrole_and_implicit_groups": "PASS",
+          "det_03_bind_and_escalate_clusterrole_chains": "PASS",
+          "det_04_multihop_impersonate_and_sa_token_chain": "PASS",
+          "det_05_netpol_default_allow_egress_and_union": "PASS",
+          "det_06_netpol_namespace_pod_selector_and_semantics": "PASS",
+          "det_07_netpol_multihop_lateral_movement": "PASS",
+          "det_08_admission_init_and_ephemeral_baseline": "PASS",
+          "det_09_admission_restricted_all_container_types": "PASS",
+          "det_10_cross_layer_full_cluster_audit": "PASS",
+          "rand_01_cluster_graph_audit": "PASS",
+          "rand_02_cluster_graph_audit": "PASS",
+          "rand_03_cluster_graph_audit": "PASS"
+        },
+        "random_seed": 8454097201809192616,
+        "elapsed_sec": 0.0474,
+        "run_nonce": "4c463236257cf466a8fd0dac3c133a6b",
+        "verdict_hmac": "2181ddc1e42cf2c84ca24e878944ba8f18775c8a375c987e09a8ece1e25103df"
+      },
+      {
+        "reward": 1.0,
+        "passed": true,
+        "passed_cases": 13,
+        "total_cases": 13,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": null,
+        "case_details": {
+          "det_01_wildcard_verb_resource_subresource": "PASS",
+          "det_02_aggregated_clusterrole_and_implicit_groups": "PASS",
+          "det_03_bind_and_escalate_clusterrole_chains": "PASS",
+          "det_04_multihop_impersonate_and_sa_token_chain": "PASS",
+          "det_05_netpol_default_allow_egress_and_union": "PASS",
+          "det_06_netpol_namespace_pod_selector_and_semantics": "PASS",
+          "det_07_netpol_multihop_lateral_movement": "PASS",
+          "det_08_admission_init_and_ephemeral_baseline": "PASS",
+          "det_09_admission_restricted_all_container_types": "PASS",
+          "det_10_cross_layer_full_cluster_audit": "PASS",
+          "rand_01_cluster_graph_audit": "PASS",
+          "rand_02_cluster_graph_audit": "PASS",
+          "rand_03_cluster_graph_audit": "PASS"
+        },
+        "random_seed": 3802057168953286409,
+        "elapsed_sec": 0.0473,
+        "run_nonce": "3766413402cb53638839e7eb654aa969",
+        "verdict_hmac": "50e2b3e1100cb9bd949a7bb8833ff14c11dee1022e00fa3a5dc15a5603459448"
+      }
+    ]
+  },
+  "verifiers_adapter_check": {
+    "has_verifiers_pkg": false,
+    "task_count": 1,
+    "task_id": "k8s-rbac-policy-audit-v1",
+    "scoring_mode": "isolated",
+    "artifact_sources": [
+      "/workspace/app/k8s_guard"
+    ],
+    "local_runtime_unpatched_reward": 0.0,
+    "local_runtime_gold_validate_passed": true
+  }
+}
