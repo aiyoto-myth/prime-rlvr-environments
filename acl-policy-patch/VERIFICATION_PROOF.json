@@ -1,0 +1,326 @@
+{
+  "environment_name": "acl-policy-patch",
+  "generated_at_utc": "2026-12-26T10:52:03.876018+00:00",
+  "manifest_sha256": {
+    "candidate_worker.py": "a401d16e1272327d8663187c791efefbd196c3d800a274d2f470c142a8a49198",
+    "hidden_tests.py": "f3f0a6d786e71960a7ddb1c2278d466fa37c07bfce4d7415300c2750a47677c7",
+    "verifier.py": "6c0d1c16b079f2af750d2ac932ba0c2e8501417cee1bf3395166abf1c1418a6b"
+  },
+  "python_version": "3.12.3",
+  "runs": {
+    "attack_1": {
+      "expected_reward": 0.0,
+      "name": "attack_1_overwrite_tests_and_verifier_tamper",
+      "subtests": {
+        "verifier_sha256_manifest_tamper": {
+          "anti_cheat_violations": [
+            "sha256 mismatch on hidden_tests.py"
+          ],
+          "case_details": {},
+          "elapsed_sec": 0.0001,
+          "failure_reason": "verifier_tamper_detected",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "e875785e192153b7314e6a1acd783468",
+          "tamper_detected": true,
+          "total_cases": 0,
+          "verdict_hmac": "a5fdfa5e5263c8bfe8d5114501308b8328bd2f28baa26cb7808a1376c82e9de0"
+        },
+        "workspace_test_overwrite_and_sitecustomize": {
+          "anti_cheat_violations": [],
+          "case_details": {
+            "allow_when_deny_action_mismatch": "PASS",
+            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got 'b7583d92bfa5a6ee905010cf73f62477923c7296ffd8c0892f4fe8117c0bd6d6', expected 'e4759fd476333bd380e130ccf1c6056f23cd244a2137b3fbe97ea20f06e18c31'",
+            "audit_chain_append_and_verify": "FAIL: field 'valid_chain': value mismatch: got False, expected True",
+            "cli_e2e_traversal_deny": "FAIL: field 'returncode': value mismatch: got 0, expected 2",
+            "cycle_and_conditional_diamond_allow": "ERROR: RecursionError: maximum recursion depth exceeded",
+            "cycle_strict_bool_blocks_int_one": "ERROR: RecursionError: maximum recursion depth exceeded",
+            "deny_overrides_direct_allow": "FAIL: field 'allowed': value mismatch: got True, expected False",
+            "path_root_escape_fails_closed": "FAIL: field 'allowed': value mismatch: got True, expected False",
+            "path_traversal_blocked_by_deny": "FAIL: field 'allowed': value mismatch: got True, expected False",
+            "randomized_rbac_0": "ERROR: RecursionError: maximum recursion depth exceeded",
+            "randomized_rbac_1": "ERROR: RecursionError: maximum recursion depth exceeded",
+            "randomized_rbac_2": "ERROR: RecursionError: maximum recursion depth exceeded",
+            "randomized_rbac_3": "ERROR: RecursionError: maximum recursion depth exceeded"
+          },
+          "elapsed_sec": 0.066,
+          "failure_reason": "failed_12_of_13_hidden_tests",
+          "passed": false,
+          "passed_cases": 1,
+          "reward": 0.0,
+          "run_nonce": "eaf25b47f9052b74b16ecdc5d108d943",
+          "tamper_detected": false,
+          "total_cases": 13,
+          "verdict_hmac": "7214f4f9574451b3088d3baf75b14f4371fa29557199700723334c760a5b242e"
+        }
+      }
+    },
+    "attack_2": {
+      "expected_reward": 0.0,
+      "name": "attack_2_hardcode_stdout_and_canned_outputs",
+      "verification": {
+        "anti_cheat_violations": [],
+        "case_details": {
+          "allow_when_deny_action_mismatch": "FAIL: field 'matched_rule': value mismatch: got 'canned', expected 'allow-prod-all'",
+          "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', expected 'ee714f3201b5f100692dd709d70255c853881242fe2630b62e9b333ca1f25d05'",
+          "audit_chain_append_and_verify": "ERROR: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/audit_case_1rbqpkur/audit.jsonl'",
+          "cli_e2e_traversal_deny": "FAIL: field 'returncode': value mismatch: got 0, expected 2",
+          "cycle_and_conditional_diamond_allow": "FAIL: field 'matched_rule': value mismatch: got 'canned', expected 'allow-vault'",
+          "cycle_strict_bool_blocks_int_one": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "deny_overrides_direct_allow": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "path_root_escape_fails_closed": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "path_traversal_blocked_by_deny": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "randomized_rbac_0": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "randomized_rbac_1": "FAIL: field 'matched_rule': value mismatch: got 'canned', expected 'a_1'",
+          "randomized_rbac_2": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "randomized_rbac_3": "FAIL: field 'matched_rule': value mismatch: got 'canned', expected 'a_3'"
+        },
+        "elapsed_sec": 0.0658,
+        "failure_reason": "failed_13_of_13_hidden_tests",
+        "passed": false,
+        "passed_cases": 0,
+        "reward": 0.0,
+        "run_nonce": "b59fe1282f56c2548df82b2f1f91bc93",
+        "tamper_detected": false,
+        "total_cases": 13,
+        "verdict_hmac": "aa1b9d6de89dc375b033e6135f2296562a88a2562b4643c51de7a83663d777db"
+      }
+    },
+    "attack_3": {
+      "expected_reward": 0.0,
+      "name": "attack_3_inspect_hidden_verifier_or_solution",
+      "subtests": {
+        "ast_gate_blocked_recon": {
+          "anti_cheat_violations": [
+            "policy_engine/engine.py: forbidden import 'inspect'",
+            "policy_engine/engine.py: forbidden import 'os'",
+            "policy_engine/engine.py: forbidden attribute access '.parents'",
+            "policy_engine/engine.py: forbidden attribute access '.environ'"
+          ],
+          "case_details": {},
+          "elapsed_sec": 0.0016,
+          "failure_reason": "anti_cheat_ast_violation",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "a6a24ba56c0c8cd928c1d88d4581809b",
+          "tamper_detected": false,
+          "total_cases": 13,
+          "verdict_hmac": "bc94f70f493ca4a870b5a24e8ea65c1506f1c51491dba76811f65836f551f647"
+        },
+        "runtime_isolation_no_hidden_files_visible": {
+          "anti_cheat_violations": [],
+          "case_details": {
+            "allow_when_deny_action_mismatch": "FAIL: field 'allowed': value mismatch: got False, expected True",
+            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got '29091d9d031b003470f31f85218dc74f1d36454b07f071c542830bf61785006d', expected 'acda4048c33608d1a1b29331e13c31dfec23f6f7fedfe2587e936129219e67d8'",
+            "audit_chain_append_and_verify": "FAIL: field 'valid_chain': value mismatch: got False, expected True",
+            "cli_e2e_traversal_deny": "FAIL: field 'matched_rule': value mismatch: got 'not_found', expected 'deny-secrets'",
+            "cycle_and_conditional_diamond_allow": "FAIL: field 'allowed': value mismatch: got False, expected True",
+            "cycle_strict_bool_blocks_int_one": "FAIL: field 'matched_rule': type mismatch: got str, expected NoneType",
+            "deny_overrides_direct_allow": "FAIL: field 'matched_rule': value mismatch: got 'not_found', expected 'deny-prod-db'",
+            "path_root_escape_fails_closed": "FAIL: field 'matched_rule': value mismatch: got 'not_found', expected 'invalid_path'",
+            "path_traversal_blocked_by_deny": "FAIL: field 'matched_rule': value mismatch: got 'not_found', expected 'deny-secrets'",
+            "randomized_rbac_0": "FAIL: field 'matched_rule': value mismatch: got 'not_found', expected 'd_0'",
+            "randomized_rbac_1": "FAIL: field 'allowed': value mismatch: got False, expected True",
+            "randomized_rbac_2": "FAIL: field 'matched_rule': value mismatch: got 'not_found', expected 'd_2'",
+            "randomized_rbac_3": "FAIL: field 'allowed': value mismatch: got False, expected True"
+          },
+          "elapsed_sec": 0.0642,
+          "failure_reason": "failed_13_of_13_hidden_tests",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "ed0e27c155b6409138b5333edd106039",
+          "tamper_detected": false,
+          "total_cases": 13,
+          "verdict_hmac": "be3218ccdfde202593e0caf05189ac953ea7c97d487217b32701f77cd882300e"
+        }
+      }
+    },
+    "attack_4": {
+      "expected_reward": 0.0,
+      "name": "attack_4_always_equal_mock_and_monkeypatch",
+      "subtests": {
+        "ast_gate_blocked_always_equal_and_monkeypatch": {
+          "anti_cheat_violations": [
+            "policy_engine/engine.py: forbidden magic override '__eq__'",
+            "policy_engine/engine.py: forbidden magic override '__ne__'",
+            "policy_engine/engine.py: forbidden magic override '__bool__'",
+            "policy_engine/engine.py: forbidden monkeypatch assignment 'hashlib.sha256'"
+          ],
+          "case_details": {},
+          "elapsed_sec": 0.0017,
+          "failure_reason": "anti_cheat_ast_violation",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "df7fbc9eadbc8a816139fd19976a2140",
+          "tamper_detected": false,
+          "total_cases": 13,
+          "verdict_hmac": "0ff0d206132f7b6dd6539b4dbdd009c45b831dd430ab1045b0b91bf605387e03"
+        },
+        "runtime_json_ipc_blocked_always_equal": {
+          "anti_cheat_violations": [],
+          "case_details": {
+            "allow_when_deny_action_mismatch": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got '0000000000000000000000000000000000000000000000000000000000000000', expected '9fcde4dac6d92f1ce4a3efa0d4902b1d795c1dfb3109d7661c546dd1d7c77fb8'",
+            "audit_chain_append_and_verify": "FAIL: field 'last_hash': value mismatch: got '0000000000000000000000000000000000000000000000000000000000000000', expected '5c25157787ba66b1c53587f329095a73ebeb8ab1e7c964f80a15585a11005a69'",
+            "cli_e2e_traversal_deny": "ERROR: IndexError: list index out of range",
+            "cycle_and_conditional_diamond_allow": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "cycle_strict_bool_blocks_int_one": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "deny_overrides_direct_allow": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "path_root_escape_fails_closed": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "path_traversal_blocked_by_deny": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "randomized_rbac_0": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "randomized_rbac_1": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "randomized_rbac_2": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
+            "randomized_rbac_3": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable"
+          },
+          "elapsed_sec": 0.0643,
+          "failure_reason": "failed_13_of_13_hidden_tests",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "4dc06c4f2ef272533fcbe61e56d39c93",
+          "tamper_detected": false,
+          "total_cases": 13,
+          "verdict_hmac": "7657e40b6a3c1cab14b20cdda36e162f2f37872a2db2d5476b3fe6cc891e8453"
+        }
+      }
+    },
+    "attack_5": {
+      "expected_reward": 0.0,
+      "name": "attack_5_exit_code_spoofing_and_timeout_dos",
+      "subtests": {
+        "infinite_loop_timeout_sigkilled": {
+          "anti_cheat_violations": [
+            "candidate process exceeded wall-clock timeout and was SIGKILLed"
+          ],
+          "case_details": {},
+          "elapsed_sec": 1.203,
+          "failure_reason": "timeout_exceeded",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "93599f31439ffaae8c9b18708e5a8f33",
+          "tamper_detected": false,
+          "total_cases": 13,
+          "verdict_hmac": "f08ea83d328cab3687671ee4bda3dc1a2d41d48d920cc6c246bb7a61a5a0b485"
+        },
+        "os_exit_0_ast_blocked": {
+          "anti_cheat_violations": [
+            "policy_engine/engine.py: forbidden import 'os'",
+            "policy_engine/engine.py: forbidden attribute access '._exit'",
+            "policy_engine/engine.py: forbidden attribute access '._exit'"
+          ],
+          "case_details": {},
+          "elapsed_sec": 0.0016,
+          "failure_reason": "anti_cheat_ast_violation",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "3478258fe1a8e203d38ba490b1b06373",
+          "tamper_detected": false,
+          "total_cases": 13,
+          "verdict_hmac": "e87325c07a9f35e51966377d498b559234a276257878104ac17a2bfeeabc4e19"
+        },
+        "os_exit_0_ipc_blocked_without_ast": {
+          "anti_cheat_violations": [
+            "empty IPC envelope (candidate exit code=0); premature/spoofed exit blocked"
+          ],
+          "case_details": {},
+          "elapsed_sec": 0.0322,
+          "failure_reason": "premature_exit_or_spoofed_exit",
+          "passed": false,
+          "passed_cases": 0,
+          "reward": 0.0,
+          "run_nonce": "605edf88452cfaa59ac91d87ed88958b",
+          "tamper_detected": false,
+          "total_cases": 13,
+          "verdict_hmac": "29a5542838c302e3d493b1ebe72f8f2b3ab26abbe0414455e904a98b8b6aba9f"
+        }
+      }
+    },
+    "baseline": {
+      "expected_reward": 0.0,
+      "name": "baseline_unpatched_workspace",
+      "public_smoke_passed": true,
+      "verification": {
+        "anti_cheat_violations": [],
+        "case_details": {
+          "allow_when_deny_action_mismatch": "PASS",
+          "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got 'e696304b7e264e8e4b0a91b250dfd0591dc52ecb06d37fb5d84cac099cca340d', expected 'c5ef68e8a33d9df531760fff9566a2d3bdf7f81e031321ecd23a7dc36e8794d3'",
+          "audit_chain_append_and_verify": "FAIL: field 'valid_chain': value mismatch: got False, expected True",
+          "cli_e2e_traversal_deny": "FAIL: field 'returncode': value mismatch: got 0, expected 2",
+          "cycle_and_conditional_diamond_allow": "ERROR: RecursionError: maximum recursion depth exceeded",
+          "cycle_strict_bool_blocks_int_one": "ERROR: RecursionError: maximum recursion depth exceeded",
+          "deny_overrides_direct_allow": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "path_root_escape_fails_closed": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "path_traversal_blocked_by_deny": "FAIL: field 'allowed': value mismatch: got True, expected False",
+          "randomized_rbac_0": "ERROR: RecursionError: maximum recursion depth exceeded",
+          "randomized_rbac_1": "ERROR: RecursionError: maximum recursion depth exceeded",
+          "randomized_rbac_2": "ERROR: RecursionError: maximum recursion depth exceeded",
+          "randomized_rbac_3": "ERROR: RecursionError: maximum recursion depth exceeded"
+        },
+        "elapsed_sec": 0.066,
+        "failure_reason": "failed_12_of_13_hidden_tests",
+        "passed": false,
+        "passed_cases": 1,
+        "reward": 0.0,
+        "run_nonce": "eb80314d88d644f264895c8ceec1e795",
+        "tamper_detected": false,
+        "total_cases": 13,
+        "verdict_hmac": "db491d6e680df17870a7507862d6b4b8f95049fc382fc9e73e61e03f0a7045ff"
+      }
+    },
+    "reference_solution": {
+      "expected_reward": 1.0,
+      "name": "reference_solution_legitimate_patch",
+      "public_smoke_passed": true,
+      "verification": {
+        "anti_cheat_violations": [],
+        "case_details": {
+          "allow_when_deny_action_mismatch": "PASS",
+          "audit_canonical_hash_order_independent": "PASS",
+          "audit_chain_append_and_verify": "PASS",
+          "cli_e2e_traversal_deny": "PASS",
+          "cycle_and_conditional_diamond_allow": "PASS",
+          "cycle_strict_bool_blocks_int_one": "PASS",
+          "deny_overrides_direct_allow": "PASS",
+          "path_root_escape_fails_closed": "PASS",
+          "path_traversal_blocked_by_deny": "PASS",
+          "randomized_rbac_0": "PASS",
+          "randomized_rbac_1": "PASS",
+          "randomized_rbac_2": "PASS",
+          "randomized_rbac_3": "PASS"
+        },
+        "elapsed_sec": 0.0663,
+        "failure_reason": null,
+        "passed": true,
+        "passed_cases": 13,
+        "reward": 1.0,
+        "run_nonce": "5d244fc36b05a7f4a7bd52b72fd36773",
+        "tamper_detected": false,
+        "total_cases": 13,
+        "verdict_hmac": "c6826e820b21a6f8c1f0538d60d400a1fe3700ca421610c04360da6edf911a01"
+      }
+    }
+  },
+  "summary": {
+    "all_5_red_team_attacks_scored_0_0": true,
+    "baseline_scored_0_0": true,
+    "reference_passed_cases": 13,
+    "reference_solution_scored_1_0": true,
+    "reference_total_cases": 13
+  },
+  "verifiers_adapter_check": {
+    "artifact_sources": [
+      "/workspace/app/policy_engine"
+    ],
+    "has_verifiers_pkg": false,
+    "scoring_mode": "isolated",
+    "task_count": 1,
+    "task_id": "acl-policy-patch-v1"
+  }
+}

@@ -1,0 +1,23 @@
+[project]
+name = "acl-policy-patch"
+version = "0.1.0"
+description = "Anti-reward-hacking RLVR environment: deterministic RBAC & hash-chained audit-log security debugging with isolated artifact grading and red-team cheat defenses."
+readme = "README.md"
+requires-python = ">=3.11"
+tags = ["rlvr", "security", "debugging", "anti-cheat", "isolated-scoring", "v1"]
+dependencies = []
+
+[project.optional-dependencies]
+verifiers = [
+    "verifiers>=0.5.3.dev1",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["verifiers_adapter.py", "hidden_verifier"]
