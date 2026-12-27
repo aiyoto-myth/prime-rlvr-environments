@@ -3,6 +3,7 @@ name = "raft-log-compaction-forensics"
 version = "0.1.0"
 description = "Application-Only tier anti-reward-hacking RLVR environment: multi-node Raft consensus & log compaction incident forensics with 6-layer isolated verification and independent parent-process Raft safety invariant auditing."
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.11"
 tags = [
     "rlvr",

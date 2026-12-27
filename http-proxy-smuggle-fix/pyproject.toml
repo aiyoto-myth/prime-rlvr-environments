@@ -3,6 +3,7 @@ name = "http-proxy-smuggle-fix"
 version = "0.1.0"
 description = "Open Access anti-reward-hacking RLVR environment: deterministic HTTP/1.1 reverse-proxy RFC 9112 request smuggling, header splitting, hop-by-hop stripping, and X-Forwarded-For trust-boundary hardening."
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.11"
 tags = [
     "rlvr",

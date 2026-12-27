@@ -3,6 +3,7 @@ name = "sql-migration-safety"
 version = "0.1.0"
 description = "Open Access anti-reward-hacking RLVR environment: SQLite zero-downtime schema migration, crash-safe batched backfill, unique-index transition, and idempotent rollback verification."
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.11"
 tags = [
     "rlvr",

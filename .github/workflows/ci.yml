@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-all-7-environments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify all 7 RLVR environments & 39/39 red-team anti-cheat suites
+        run: |
+          python3 acl-policy-patch/test_anti_cheat.py
+          python3 dist-tx-forensics/test_suite.py
+          python3 http-proxy-smuggle-fix/test_suite.py
+          python3 k8s-rbac-policy-audit/test_suite.py
+          python3 raft-log-compaction-forensics/test_suite.py
+          python3 sql-migration-safety/test_suite.py
+          python3 tls-cert-chain-debug/test_suite.py

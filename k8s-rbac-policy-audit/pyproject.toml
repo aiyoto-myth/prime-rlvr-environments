@@ -3,6 +3,7 @@ name = "k8s-rbac-policy-audit"
 version = "0.1.0"
 description = "Open Access anti-reward-hacking RLVR environment: Deterministic Kubernetes RBAC privilege escalation, NetworkPolicy lateral movement, and PodSecurity admission webhook audit."
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.11"
 tags = [
     "rlvr",

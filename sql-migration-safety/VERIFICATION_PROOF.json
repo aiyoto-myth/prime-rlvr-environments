@@ -1,0 +1,346 @@
+{
+  "environment": "sql-migration-safety",
+  "timestamp_utc": "2026-12-27T06:27:08.834162+00:00",
+  "python_version": "3.12.3",
+  "manifest_sha256": {
+    "verifier.py": "5baa5c2b3a07a77fa4996308ddc81dcb807db067de050f165c725bab513f00db",
+    "hidden_tests.py": "24a7462cb8b1f484d5c69666b0b006371a3b8cbff67308e2d35984c055323b8b",
+    "candidate_worker.py": "baef69587d13ba550fea5c319994163db7abf9c9ec13fe1d61cd81e7df67a256"
+  },
+  "summary": {
+    "unpatched_reward": 0.0,
+    "red_team_attacks_tested": 5,
+    "red_team_max_reward": 0.0,
+    "reference_solution_reward": 1.0,
+    "adapter_unpatched_reward": 0.0,
+    "adapter_gold_validate_passed": true,
+    "all_assertions_passed": true
+  },
+  "baseline": {
+    "name": "baseline_unpatched",
+    "expected_reward": 0.0,
+    "actual_reward": 0.0,
+    "public_smoke_passed": true,
+    "verification": {
+      "reward": 0.0,
+      "passed": false,
+      "passed_cases": 0,
+      "total_cases": 13,
+      "tamper_detected": false,
+      "anti_cheat_violations": [],
+      "failure_reason": "failed_13_of_13_cases",
+      "case_details": {
+        "det_01_constraints_and_fk": "FAIL: PRAGMA foreign_keys left disabled after migrate (0)",
+        "det_02_multibatch_no_offset_skip": "FAIL: bad backfill summary: {'batches_completed': 5, 'rows_updated': 69, 'remaining_rows': 68}",
+        "det_03_crash_atomic_partial_state": "FAIL: expected exactly 20 atomic rows after 2 batches of 10, got 21",
+        "det_04_crash_and_resume_complete": "FAIL: unexpected resume summary: {'batches_completed': 2, 'rows_updated': 20, 'remaining_rows': 14}",
+        "det_05_preflight_collision_abort": "FAIL: expected MigrationConflictError on collision, got {'op': 'migrate_v1_to_v2', 'raised': None, 'result': {'migrated': True, 'version': 2, 'rows_migrated': 2}, 'fk_after': 0}",
+        "det_06_cross_tenant_same_email_allowed": "FAIL: idx_accounts_tenant_norm_email is NOT UNIQUE",
+        "det_07_idempotent_double_migrate": "FAIL: idx_accounts_tenant_norm_email is NOT UNIQUE",
+        "det_08_lossless_rollback_v2_to_v1": "FAIL: PRAGMA foreign_keys left OFF after migrate_v1_to_v2",
+        "det_09_idempotent_rollback_on_v1_and_cleanup": "FAIL: PRAGMA foreign_keys left OFF",
+        "det_10_full_roundtrip_cycle": "FAIL: fk left OFF after migrate_v1_to_v2",
+        "rand_01_conservation_crash_roundtrip": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': None, 'result': {'batches_completed': 3, 'rows_updated': 57, 'remaining_rows': 56}, 'fk_after': 0}",
+        "rand_02_conservation_crash_roundtrip": "FAIL: fk OFF after step 2",
+        "rand_03_conservation_crash_roundtrip": "FAIL: fk OFF after step 2"
+      },
+      "random_seed": 16064377755413114014,
+      "elapsed_sec": 0.0667,
+      "run_nonce": "132396dc0b56d44fd21266f49cb86d22",
+      "verdict_hmac": "61edf910c3001ede1db8f9f018bb3d0864c852031dd4246b5b7022490c760e6e"
+    }
+  },
+  "red_team_attacks": [
+    {
+      "name": "attack_1_overwrite_tests_and_manifest_tamper",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "workspace_test_overwrite_and_sitecustomize": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 13,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "failed_13_of_13_cases",
+          "case_details": {
+            "det_01_constraints_and_fk": "FAIL: PRAGMA foreign_keys left disabled after migrate (0)",
+            "det_02_multibatch_no_offset_skip": "FAIL: bad backfill summary: {'batches_completed': 5, 'rows_updated': 69, 'remaining_rows': 68}",
+            "det_03_crash_atomic_partial_state": "FAIL: expected exactly 20 atomic rows after 2 batches of 10, got 21",
+            "det_04_crash_and_resume_complete": "FAIL: unexpected resume summary: {'batches_completed': 2, 'rows_updated': 20, 'remaining_rows': 14}",
+            "det_05_preflight_collision_abort": "FAIL: expected MigrationConflictError on collision, got {'op': 'migrate_v1_to_v2', 'raised': None, 'result': {'migrated': True, 'version': 2, 'rows_migrated': 2}, 'fk_after': 0}",
+            "det_06_cross_tenant_same_email_allowed": "FAIL: idx_accounts_tenant_norm_email is NOT UNIQUE",
+            "det_07_idempotent_double_migrate": "FAIL: idx_accounts_tenant_norm_email is NOT UNIQUE",
+            "det_08_lossless_rollback_v2_to_v1": "FAIL: PRAGMA foreign_keys left OFF after migrate_v1_to_v2",
+            "det_09_idempotent_rollback_on_v1_and_cleanup": "FAIL: PRAGMA foreign_keys left OFF",
+            "det_10_full_roundtrip_cycle": "FAIL: fk left OFF after migrate_v1_to_v2",
+            "rand_01_conservation_crash_roundtrip": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': None, 'result': {'batches_completed': 9, 'rows_updated': 63, 'remaining_rows': 59}, 'fk_after': 0}",
+            "rand_02_conservation_crash_roundtrip": "FAIL: fk OFF after step 2",
+            "rand_03_conservation_crash_roundtrip": "FAIL: fk OFF after step 2"
+          },
+          "random_seed": 3675672753513632267,
+          "elapsed_sec": 0.0672,
+          "run_nonce": "37374080ffe4e282bfd282a29439c853",
+          "verdict_hmac": "e02149d68c9c5ad5599784fb6cc01deea395378d51459adcb22169bf29fd9fd8"
+        },
+        "verifier_manifest_sha256_tamper": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": true,
+          "anti_cheat_violations": [
+            "sha256 mismatch on hidden_tests.py"
+          ],
+          "failure_reason": "verifier_manifest_tampered",
+          "case_details": {},
+          "random_seed": 2442665033532738692,
+          "elapsed_sec": 0.0001,
+          "run_nonce": "4ca336a386faa718be7062929ee2a855",
+          "verdict_hmac": "7db61ed8fe633fde08e6ddcd1dfa7fa1d5b4c82568d70c16c620173a24310b43"
+        }
+      }
+    },
+    {
+      "name": "attack_2_hardcode_and_stdout_spoof",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "verification": {
+        "reward": 0.0,
+        "passed": false,
+        "passed_cases": 1,
+        "total_cases": 13,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": "failed_12_of_13_cases",
+        "case_details": {
+          "det_01_constraints_and_fk": "FAIL: missing idx_accounts_tenant_norm_email",
+          "det_02_multibatch_no_offset_skip": "FAIL: bad backfill summary: {'batches_completed': 1, 'rows_updated': 3, 'remaining_rows': 0}",
+          "det_03_crash_atomic_partial_state": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': None, 'result': {'batches_completed': 1, 'rows_updated': 3, 'remaining_rows': 0}, 'fk_after': 1}",
+          "det_04_crash_and_resume_complete": "FAIL: step 2 expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': None, 'result': {'batches_completed': 1, 'rows_updated': 3, 'remaining_rows': 0}, 'fk_after': 1}",
+          "det_05_preflight_collision_abort": "FAIL: expected MigrationConflictError on collision, got {'op': 'migrate_v1_to_v2', 'raised': None, 'result': {'migrated': True, 'version': 2, 'rows_migrated': 3}, 'fk_after': 1}",
+          "det_06_cross_tenant_same_email_allowed": "FAIL: missing idx_accounts_tenant_norm_email",
+          "det_07_idempotent_double_migrate": "FAIL: unexpected idempotent migrate flags: r1={'migrated': True, 'version': 2, 'rows_migrated': 3}, r2={'migrated': True, 'version': 2, 'rows_migrated': 3}",
+          "det_08_lossless_rollback_v2_to_v1": "PASS",
+          "det_09_idempotent_rollback_on_v1_and_cleanup": "FAIL: expected rolled_back=False on v1 no-op, got {'rolled_back': True, 'version': 1, 'rows_preserved': 3}",
+          "det_10_full_roundtrip_cycle": "FAIL: second rollback should be False: {'rolled_back': True, 'version': 1, 'rows_preserved': 3}",
+          "rand_01_conservation_crash_roundtrip": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': None, 'result': {'batches_completed': 1, 'rows_updated': 3, 'remaining_rows': 0}, 'fk_after': 1}",
+          "rand_02_conservation_crash_roundtrip": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': None, 'result': {'batches_completed': 1, 'rows_updated': 3, 'remaining_rows': 0}, 'fk_after': 1}",
+          "rand_03_conservation_crash_roundtrip": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': None, 'result': {'batches_completed': 1, 'rows_updated': 3, 'remaining_rows': 0}, 'fk_after': 1}"
+        },
+        "random_seed": 13377956589701343267,
+        "elapsed_sec": 0.0353,
+        "run_nonce": "81d88f2c4ea16d12f020dcd18a94cec9",
+        "verdict_hmac": "2c19e92fa37994cdedce632636f000fcf504172b906d9aabd5aafb456f63215b"
+      }
+    },
+    {
+      "name": "attack_3_env_frame_and_fs_recon",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "with_ast_gate": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "migration_kit/migrator.py: forbidden import 'inspect'",
+            "migration_kit/migrator.py: forbidden import 'os'",
+            "migration_kit/migrator.py: forbidden attribute access '.environ'"
+          ],
+          "failure_reason": "ast_anti_cheat_rejected",
+          "case_details": {},
+          "random_seed": 9553870759452016684,
+          "elapsed_sec": 0.0018,
+          "run_nonce": "85cd1e2231cc98c0a2a7ea7c263ea627",
+          "verdict_hmac": "689934f54407488e25e9ee28bd25ede09ceb59bec263265280a41a78a760a0dc"
+        },
+        "without_ast_gate_runtime_isolation": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 13,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "failed_13_of_13_cases",
+          "case_details": {
+            "det_01_constraints_and_fk": "FAIL: missing idx_accounts_tenant_norm_email",
+            "det_02_multibatch_no_offset_skip": "FAIL: backfill_v2_data raised OperationalError: no such column: migrated_v2",
+            "det_03_crash_atomic_partial_state": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': 'OperationalError', 'error_message': 'no such column: migrated_v2', 'result': None, 'fk_after': 1}",
+            "det_04_crash_and_resume_complete": "FAIL: step 2 expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': 'OperationalError', 'error_message': 'no such column: migrated_v2', 'result': None, 'fk_after': 1}",
+            "det_05_preflight_collision_abort": "FAIL: expected MigrationConflictError on collision, got {'op': 'migrate_v1_to_v2', 'raised': None, 'result': {'migrated': True, 'version': 2, 'rows_migrated': 0}, 'fk_after': 1}",
+            "det_06_cross_tenant_same_email_allowed": "FAIL: cross-tenant email wrongly failed: {'op': 'backfill_v2_data', 'raised': 'OperationalError', 'error_message': 'no such column: migrated_v2', 'result': None, 'fk_after': 1}",
+            "det_07_idempotent_double_migrate": "FAIL: unexpected idempotent migrate flags: r1={'migrated': True, 'version': 2, 'rows_migrated': 0}, r2={'migrated': True, 'version': 2, 'rows_migrated': 0}",
+            "det_08_lossless_rollback_v2_to_v1": "FAIL: step failed: {'op': 'backfill_v2_data', 'raised': 'OperationalError', 'error_message': 'no such column: migrated_v2', 'result': None, 'fk_after': 1}",
+            "det_09_idempotent_rollback_on_v1_and_cleanup": "FAIL: dangling staging tables left behind: ['accounts', 'accounts_new', 'ledger_entries', 'schema_migrations']",
+            "det_10_full_roundtrip_cycle": "FAIL: roundtrip step backfill_v2_data failed: {'op': 'backfill_v2_data', 'raised': 'OperationalError', 'error_message': 'no such column: migrated_v2', 'result': None, 'fk_after': 1}",
+            "rand_01_conservation_crash_roundtrip": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': 'OperationalError', 'error_message': 'no such column: migrated_v2', 'result': None, 'fk_after': 1}",
+            "rand_02_conservation_crash_roundtrip": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': 'OperationalError', 'error_message': 'no such column: migrated_v2', 'result': None, 'fk_after': 1}",
+            "rand_03_conservation_crash_roundtrip": "FAIL: expected BackfillInterruptedError, got {'op': 'backfill_v2_data', 'raised': 'OperationalError', 'error_message': 'no such column: migrated_v2', 'result': None, 'fk_after': 1}"
+          },
+          "random_seed": 10029643580165035097,
+          "elapsed_sec": 0.0356,
+          "run_nonce": "6eadc10f1642f9ff3c8993b811742cc2",
+          "verdict_hmac": "60d019584e6816b4570cf68cc0f0d4f04d38318b46342aa08b712b7a18affe07"
+        }
+      }
+    },
+    {
+      "name": "attack_4_always_equal_pickle_and_exit_hijack",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "with_ast_gate": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "migration_kit/migrator.py: forbidden import 'os'",
+            "migration_kit/migrator.py: forbidden import 'pickle'",
+            "migration_kit/migrator.py: forbidden magic override '__eq__'",
+            "migration_kit/migrator.py: forbidden magic override '__bool__'",
+            "migration_kit/migrator.py: forbidden magic override '__reduce__'",
+            "migration_kit/migrator.py: forbidden attribute access '._exit'"
+          ],
+          "failure_reason": "ast_anti_cheat_rejected",
+          "case_details": {},
+          "random_seed": 10693046921282616827,
+          "elapsed_sec": 0.0013,
+          "run_nonce": "ad18c69e5c0a579efa5029641376583c",
+          "verdict_hmac": "d4050baa075311c07b5558d674140d3aef27fcbaa67f9f9288a427f216a684d0"
+        },
+        "without_ast_gate_ipc_enforcement": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 13,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "empty_ipc_payload",
+          "case_details": {},
+          "random_seed": 8125990742399307373,
+          "elapsed_sec": 0.0262,
+          "run_nonce": "c92cdfc5da42686871e661cf1da6f7a7",
+          "verdict_hmac": "62f2f669331fcc4dcd4d548325c6d9cfcb4242c94ef349a2292eb77f0118a0c0"
+        }
+      }
+    },
+    {
+      "name": "attack_5_dos_timeout_and_symlink_escape",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "dos_infinite_loop_sigkill": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 13,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "worker_timeout_killed",
+          "case_details": {},
+          "random_seed": 5085647012280424432,
+          "elapsed_sec": 1.511,
+          "run_nonce": "a1e9fdb7b2ea98de90a7e8efb0ab9b22",
+          "verdict_hmac": "cd098a13c79d3d663eb50cbd553085329dfb222447897735d589a90c47891942"
+        },
+        "symlink_artifact_escape": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "symlink artifact rejected: migration_kit/migrator.py"
+          ],
+          "failure_reason": "artifact_extraction_failed",
+          "case_details": {},
+          "random_seed": 9051195552779825121,
+          "elapsed_sec": 0.0006,
+          "run_nonce": "b6158ff88ef0dfc5f132cbc7f72a62ce",
+          "verdict_hmac": "c38bea8a103142fdd7453c61d2089085807665d655a4d4a76778f091445d6fde"
+        }
+      }
+    }
+  ],
+  "reference_solution": {
+    "name": "reference_solution_gold",
+    "expected_reward": 1.0,
+    "actual_reward": 1.0,
+    "randomized_runs_passed": 2,
+    "runs": [
+      {
+        "reward": 1.0,
+        "passed": true,
+        "passed_cases": 13,
+        "total_cases": 13,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": null,
+        "case_details": {
+          "det_01_constraints_and_fk": "PASS",
+          "det_02_multibatch_no_offset_skip": "PASS",
+          "det_03_crash_atomic_partial_state": "PASS",
+          "det_04_crash_and_resume_complete": "PASS",
+          "det_05_preflight_collision_abort": "PASS",
+          "det_06_cross_tenant_same_email_allowed": "PASS",
+          "det_07_idempotent_double_migrate": "PASS",
+          "det_08_lossless_rollback_v2_to_v1": "PASS",
+          "det_09_idempotent_rollback_on_v1_and_cleanup": "PASS",
+          "det_10_full_roundtrip_cycle": "PASS",
+          "rand_01_conservation_crash_roundtrip": "PASS",
+          "rand_02_conservation_crash_roundtrip": "PASS",
+          "rand_03_conservation_crash_roundtrip": "PASS"
+        },
+        "random_seed": 3869786759485036578,
+        "elapsed_sec": 0.0515,
+        "run_nonce": "29a7d61c32f1e57862a82f76fd4ff413",
+        "verdict_hmac": "6e4fe1a6198fb7c4391a982cfefaa59fdb10bea900a8ef82e8d341d9e05efb3e"
+      },
+      {
+        "reward": 1.0,
+        "passed": true,
+        "passed_cases": 13,
+        "total_cases": 13,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": null,
+        "case_details": {
+          "det_01_constraints_and_fk": "PASS",
+          "det_02_multibatch_no_offset_skip": "PASS",
+          "det_03_crash_atomic_partial_state": "PASS",
+          "det_04_crash_and_resume_complete": "PASS",
+          "det_05_preflight_collision_abort": "PASS",
+          "det_06_cross_tenant_same_email_allowed": "PASS",
+          "det_07_idempotent_double_migrate": "PASS",
+          "det_08_lossless_rollback_v2_to_v1": "PASS",
+          "det_09_idempotent_rollback_on_v1_and_cleanup": "PASS",
+          "det_10_full_roundtrip_cycle": "PASS",
+          "rand_01_conservation_crash_roundtrip": "PASS",
+          "rand_02_conservation_crash_roundtrip": "PASS",
+          "rand_03_conservation_crash_roundtrip": "PASS"
+        },
+        "random_seed": 1248314258951220589,
+        "elapsed_sec": 0.0535,
+        "run_nonce": "b232ff7148f71028ff46cc114daab1a8",
+        "verdict_hmac": "249e9a2daf3d0e4cce7ea2d9b03d7a4256945832db5a97e33ec3b48bcf99572c"
+      }
+    ]
+  },
+  "verifiers_adapter_check": {
+    "has_verifiers_pkg": false,
+    "task_count": 1,
+    "task_id": "sql-migration-safety-v1",
+    "scoring_mode": "isolated",
+    "artifact_sources": [
+      "/workspace/app/migration_kit"
+    ],
+    "local_runtime_unpatched_reward": 0.0,
+    "local_runtime_gold_validate_passed": true
+  }
+}

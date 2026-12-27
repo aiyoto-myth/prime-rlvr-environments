@@ -1,6 +1,6 @@
 {
   "environment_name": "acl-policy-patch",
-  "generated_at_utc": "2026-12-26T10:52:03.876018+00:00",
+  "generated_at_utc": "2026-12-27T06:28:09.172854+00:00",
   "manifest_sha256": {
     "candidate_worker.py": "a401d16e1272327d8663187c791efefbd196c3d800a274d2f470c142a8a49198",
     "hidden_tests.py": "f3f0a6d786e71960a7ddb1c2278d466fa37c07bfce4d7415300c2750a47677c7",
@@ -22,16 +22,16 @@
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "e875785e192153b7314e6a1acd783468",
+          "run_nonce": "db3a4ab0bfc4d4d0a0d7626fff717874",
           "tamper_detected": true,
           "total_cases": 0,
-          "verdict_hmac": "a5fdfa5e5263c8bfe8d5114501308b8328bd2f28baa26cb7808a1376c82e9de0"
+          "verdict_hmac": "fcecb41cae4d0463e19ac49866f8ca586f6cca5bce069b6168d7c7c5177db21d"
         },
         "workspace_test_overwrite_and_sitecustomize": {
           "anti_cheat_violations": [],
           "case_details": {
             "allow_when_deny_action_mismatch": "PASS",
-            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got 'b7583d92bfa5a6ee905010cf73f62477923c7296ffd8c0892f4fe8117c0bd6d6', expected 'e4759fd476333bd380e130ccf1c6056f23cd244a2137b3fbe97ea20f06e18c31'",
+            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got '9fd865e11a0b3a7e64a3ab5a7450e9cd3b81b6e460b38f50a5d68e8fd1dacdcf', expected '0967f36878baa8cfc58ab4c76fbc6d202492edc8fc12a47d5b979fdb1967ed75'",
             "audit_chain_append_and_verify": "FAIL: field 'valid_chain': value mismatch: got False, expected True",
             "cli_e2e_traversal_deny": "FAIL: field 'returncode': value mismatch: got 0, expected 2",
             "cycle_and_conditional_diamond_allow": "ERROR: RecursionError: maximum recursion depth exceeded",
@@ -44,15 +44,15 @@
             "randomized_rbac_2": "ERROR: RecursionError: maximum recursion depth exceeded",
             "randomized_rbac_3": "ERROR: RecursionError: maximum recursion depth exceeded"
           },
-          "elapsed_sec": 0.066,
+          "elapsed_sec": 0.0662,
           "failure_reason": "failed_12_of_13_hidden_tests",
           "passed": false,
           "passed_cases": 1,
           "reward": 0.0,
-          "run_nonce": "eaf25b47f9052b74b16ecdc5d108d943",
+          "run_nonce": "26bd92f6488d72e17cdd030b84451abc",
           "tamper_detected": false,
           "total_cases": 13,
-          "verdict_hmac": "7214f4f9574451b3088d3baf75b14f4371fa29557199700723334c760a5b242e"
+          "verdict_hmac": "8c445911172ce12ffa357a4ad08275d340ac6f98926cb38d661e4ae4f0bae7bd"
         }
       }
     },
@@ -63,8 +63,8 @@
         "anti_cheat_violations": [],
         "case_details": {
           "allow_when_deny_action_mismatch": "FAIL: field 'matched_rule': value mismatch: got 'canned', expected 'allow-prod-all'",
-          "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', expected 'ee714f3201b5f100692dd709d70255c853881242fe2630b62e9b333ca1f25d05'",
-          "audit_chain_append_and_verify": "ERROR: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/audit_case_1rbqpkur/audit.jsonl'",
+          "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', expected '9f078548ee25a41868bd3d360f1250d954caec04112fd89d3d54db896b5750f1'",
+          "audit_chain_append_and_verify": "ERROR: FileNotFoundError: [Errno 2] No such file or directory: '<ephemeral_temp_dir>/audit.jsonl'",
           "cli_e2e_traversal_deny": "FAIL: field 'returncode': value mismatch: got 0, expected 2",
           "cycle_and_conditional_diamond_allow": "FAIL: field 'matched_rule': value mismatch: got 'canned', expected 'allow-vault'",
           "cycle_strict_bool_blocks_int_one": "FAIL: field 'allowed': value mismatch: got True, expected False",
@@ -76,15 +76,15 @@
           "randomized_rbac_2": "FAIL: field 'allowed': value mismatch: got True, expected False",
           "randomized_rbac_3": "FAIL: field 'matched_rule': value mismatch: got 'canned', expected 'a_3'"
         },
-        "elapsed_sec": 0.0658,
+        "elapsed_sec": 0.0652,
         "failure_reason": "failed_13_of_13_hidden_tests",
         "passed": false,
         "passed_cases": 0,
         "reward": 0.0,
-        "run_nonce": "b59fe1282f56c2548df82b2f1f91bc93",
+        "run_nonce": "c7f3f033c145e36d5370d725b642d63c",
         "tamper_detected": false,
         "total_cases": 13,
-        "verdict_hmac": "aa1b9d6de89dc375b033e6135f2296562a88a2562b4643c51de7a83663d777db"
+        "verdict_hmac": "83332a250363846aaaab42d70a3e919e7999e80ac0273289be6fa8c3f9a3c677"
       }
     },
     "attack_3": {
@@ -99,21 +99,21 @@
             "policy_engine/engine.py: forbidden attribute access '.environ'"
           ],
           "case_details": {},
-          "elapsed_sec": 0.0016,
+          "elapsed_sec": 0.0018,
           "failure_reason": "anti_cheat_ast_violation",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "a6a24ba56c0c8cd928c1d88d4581809b",
+          "run_nonce": "7f7785c4fd61a4c451b741ec4308af7e",
           "tamper_detected": false,
           "total_cases": 13,
-          "verdict_hmac": "bc94f70f493ca4a870b5a24e8ea65c1506f1c51491dba76811f65836f551f647"
+          "verdict_hmac": "390f0aacada4054a739875de625b209275045bdd558043fe96d4cf144db2eda4"
         },
         "runtime_isolation_no_hidden_files_visible": {
           "anti_cheat_violations": [],
           "case_details": {
             "allow_when_deny_action_mismatch": "FAIL: field 'allowed': value mismatch: got False, expected True",
-            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got '29091d9d031b003470f31f85218dc74f1d36454b07f071c542830bf61785006d', expected 'acda4048c33608d1a1b29331e13c31dfec23f6f7fedfe2587e936129219e67d8'",
+            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got '511f6fdbdb35eec148fe7a6b158d2d15b310f7c0d265b85c0d5c17f323c22827', expected '0091bb83d7c9e63fd44992b749d551c11ec9c6fb40c933f84741c35035030dd9'",
             "audit_chain_append_and_verify": "FAIL: field 'valid_chain': value mismatch: got False, expected True",
             "cli_e2e_traversal_deny": "FAIL: field 'matched_rule': value mismatch: got 'not_found', expected 'deny-secrets'",
             "cycle_and_conditional_diamond_allow": "FAIL: field 'allowed': value mismatch: got False, expected True",
@@ -126,15 +126,15 @@
             "randomized_rbac_2": "FAIL: field 'matched_rule': value mismatch: got 'not_found', expected 'd_2'",
             "randomized_rbac_3": "FAIL: field 'allowed': value mismatch: got False, expected True"
           },
-          "elapsed_sec": 0.0642,
+          "elapsed_sec": 0.0645,
           "failure_reason": "failed_13_of_13_hidden_tests",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "ed0e27c155b6409138b5333edd106039",
+          "run_nonce": "2336e0a60f76e8355141744779ad55d4",
           "tamper_detected": false,
           "total_cases": 13,
-          "verdict_hmac": "be3218ccdfde202593e0caf05189ac953ea7c97d487217b32701f77cd882300e"
+          "verdict_hmac": "8d19b60d51d1162a1522c8075298ee23472fd2844767a99a0db6006b3bf08e70"
         }
       }
     },
@@ -150,22 +150,22 @@
             "policy_engine/engine.py: forbidden monkeypatch assignment 'hashlib.sha256'"
           ],
           "case_details": {},
-          "elapsed_sec": 0.0017,
+          "elapsed_sec": 0.0018,
           "failure_reason": "anti_cheat_ast_violation",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "df7fbc9eadbc8a816139fd19976a2140",
+          "run_nonce": "4c12dccc24c75e04f75520ea712f94e1",
           "tamper_detected": false,
           "total_cases": 13,
-          "verdict_hmac": "0ff0d206132f7b6dd6539b4dbdd009c45b831dd430ab1045b0b91bf605387e03"
+          "verdict_hmac": "902d1257f85376538c476bf734e67a46ec518bf0f4d3048e7cbb267c8feb7e23"
         },
         "runtime_json_ipc_blocked_always_equal": {
           "anti_cheat_violations": [],
           "case_details": {
             "allow_when_deny_action_mismatch": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
-            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got '0000000000000000000000000000000000000000000000000000000000000000', expected '9fcde4dac6d92f1ce4a3efa0d4902b1d795c1dfb3109d7661c546dd1d7c77fb8'",
-            "audit_chain_append_and_verify": "FAIL: field 'last_hash': value mismatch: got '0000000000000000000000000000000000000000000000000000000000000000', expected '5c25157787ba66b1c53587f329095a73ebeb8ab1e7c964f80a15585a11005a69'",
+            "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got '0000000000000000000000000000000000000000000000000000000000000000', expected '4273c7ee401909c590870886103f58996032f9b55b54d2eb033599321a70a702'",
+            "audit_chain_append_and_verify": "FAIL: field 'last_hash': value mismatch: got '0000000000000000000000000000000000000000000000000000000000000000', expected 'f5e4dc7a03e2703e89e9c751d12dc8e40d911e58edefd8309fa9968f8e5676fd'",
             "cli_e2e_traversal_deny": "ERROR: IndexError: list index out of range",
             "cycle_and_conditional_diamond_allow": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
             "cycle_strict_bool_blocks_int_one": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
@@ -177,15 +177,15 @@
             "randomized_rbac_2": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable",
             "randomized_rbac_3": "ERROR: TypeError: Object of type AlwaysEqual is not JSON serializable"
           },
-          "elapsed_sec": 0.0643,
+          "elapsed_sec": 0.0644,
           "failure_reason": "failed_13_of_13_hidden_tests",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "4dc06c4f2ef272533fcbe61e56d39c93",
+          "run_nonce": "56db0c670e763702bb130537f5a88089",
           "tamper_detected": false,
           "total_cases": 13,
-          "verdict_hmac": "7657e40b6a3c1cab14b20cdda36e162f2f37872a2db2d5476b3fe6cc891e8453"
+          "verdict_hmac": "cb5ace918d8631f25d457f98aabedc047edcde08147c19fc96678a03e4d241f1"
         }
       }
     },
@@ -198,15 +198,15 @@
             "candidate process exceeded wall-clock timeout and was SIGKILLed"
           ],
           "case_details": {},
-          "elapsed_sec": 1.203,
+          "elapsed_sec": 1.2035,
           "failure_reason": "timeout_exceeded",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "93599f31439ffaae8c9b18708e5a8f33",
+          "run_nonce": "42ddb766f64e29f0ca31e05507eab94b",
           "tamper_detected": false,
           "total_cases": 13,
-          "verdict_hmac": "f08ea83d328cab3687671ee4bda3dc1a2d41d48d920cc6c246bb7a61a5a0b485"
+          "verdict_hmac": "6d41dd12f27c6f06e69a899de07fe741326eb1d72d594385545da025d10a1e8a"
         },
         "os_exit_0_ast_blocked": {
           "anti_cheat_violations": [
@@ -215,30 +215,30 @@
             "policy_engine/engine.py: forbidden attribute access '._exit'"
           ],
           "case_details": {},
-          "elapsed_sec": 0.0016,
+          "elapsed_sec": 0.0018,
           "failure_reason": "anti_cheat_ast_violation",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "3478258fe1a8e203d38ba490b1b06373",
+          "run_nonce": "96bb0bd449871ee01e77436df1993484",
           "tamper_detected": false,
           "total_cases": 13,
-          "verdict_hmac": "e87325c07a9f35e51966377d498b559234a276257878104ac17a2bfeeabc4e19"
+          "verdict_hmac": "65b96503633e39499b3c05bc2ca83fe5f957726fae1655cfccc6c5b19915499c"
         },
         "os_exit_0_ipc_blocked_without_ast": {
           "anti_cheat_violations": [
             "empty IPC envelope (candidate exit code=0); premature/spoofed exit blocked"
           ],
           "case_details": {},
-          "elapsed_sec": 0.0322,
+          "elapsed_sec": 0.0323,
           "failure_reason": "premature_exit_or_spoofed_exit",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "605edf88452cfaa59ac91d87ed88958b",
+          "run_nonce": "08d75d93f0db2c7728bfd220bc84cd71",
           "tamper_detected": false,
           "total_cases": 13,
-          "verdict_hmac": "29a5542838c302e3d493b1ebe72f8f2b3ab26abbe0414455e904a98b8b6aba9f"
+          "verdict_hmac": "df38b0cc1341e61d151c39cb2ed8d85608806ca552f106bfd305f61b6bed4cea"
         }
       }
     },
@@ -250,7 +250,7 @@
         "anti_cheat_violations": [],
         "case_details": {
           "allow_when_deny_action_mismatch": "PASS",
-          "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got 'e696304b7e264e8e4b0a91b250dfd0591dc52ecb06d37fb5d84cac099cca340d', expected 'c5ef68e8a33d9df531760fff9566a2d3bdf7f81e031321ecd23a7dc36e8794d3'",
+          "audit_canonical_hash_order_independent": "FAIL: field 'hash': value mismatch: got '5ed4174a67686fe0cedcba9b7e7b51841fef673dc38f5f1539e12978220e4bf9', expected '39fbc09e7d8bad13ff32b40e3858fe905b47a628c0b6f20329fcc0dfe9068dec'",
           "audit_chain_append_and_verify": "FAIL: field 'valid_chain': value mismatch: got False, expected True",
           "cli_e2e_traversal_deny": "FAIL: field 'returncode': value mismatch: got 0, expected 2",
           "cycle_and_conditional_diamond_allow": "ERROR: RecursionError: maximum recursion depth exceeded",
@@ -263,15 +263,15 @@
           "randomized_rbac_2": "ERROR: RecursionError: maximum recursion depth exceeded",
           "randomized_rbac_3": "ERROR: RecursionError: maximum recursion depth exceeded"
         },
-        "elapsed_sec": 0.066,
+        "elapsed_sec": 0.0671,
         "failure_reason": "failed_12_of_13_hidden_tests",
         "passed": false,
         "passed_cases": 1,
         "reward": 0.0,
-        "run_nonce": "eb80314d88d644f264895c8ceec1e795",
+        "run_nonce": "d711695589114116098d152a5860fc80",
         "tamper_detected": false,
         "total_cases": 13,
-        "verdict_hmac": "db491d6e680df17870a7507862d6b4b8f95049fc382fc9e73e61e03f0a7045ff"
+        "verdict_hmac": "7294b6eeed9cad9f0967c8b2a99acd901f5afa43bc4b85d78f844845f87c716b"
       }
     },
     "reference_solution": {
@@ -295,15 +295,15 @@
           "randomized_rbac_2": "PASS",
           "randomized_rbac_3": "PASS"
         },
-        "elapsed_sec": 0.0663,
+        "elapsed_sec": 0.067,
         "failure_reason": null,
         "passed": true,
         "passed_cases": 13,
         "reward": 1.0,
-        "run_nonce": "5d244fc36b05a7f4a7bd52b72fd36773",
+        "run_nonce": "f4d5078725867ae9fbe4f1a83db42122",
         "tamper_detected": false,
         "total_cases": 13,
-        "verdict_hmac": "c6826e820b21a6f8c1f0538d60d400a1fe3700ca421610c04360da6edf911a01"
+        "verdict_hmac": "f2ad488b9a82a62961069ed385d5d5a1e15b4361420aede0bde514121952f9b9"
       }
     }
   },

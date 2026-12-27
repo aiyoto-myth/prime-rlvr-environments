@@ -1,6 +1,6 @@
 {
   "environment": "http-proxy-smuggle-fix",
-  "timestamp_utc": "2026-12-26T11:36:36.462339+00:00",
+  "timestamp_utc": "2026-12-27T06:26:13.592521+00:00",
   "python_version": "3.12.3",
   "manifest_sha256": {
     "verifier.py": "df8d38fb9ff1cc5b5db33122413547e30cc98e4e4c8e2bec519e55d575b999be",
@@ -42,20 +42,20 @@
         "det_07_duplicate_and_malformed_content_length_rejected": "FAIL: step 0 (forward_request) ACCEPTED malicious/invalid input instead of rejecting!",
         "det_08_obs_fold_and_bare_crlf_rejected": "FAIL: step 0 (parse_http_request) ACCEPTED malicious/invalid input instead of rejecting!",
         "det_09_crlf_header_and_target_splitting_rejected": "FAIL: step 0 (parse_http_request) ACCEPTED malicious/invalid input instead of rejecting!",
-        "det_10_connection_nominated_hop_by_hop_stripped": "FAIL: forbidden outbound header survived on wire: proxy-connection",
+        "det_10_connection_nominated_hop_by_hop_stripped": "FAIL: forbidden outbound header survived on wire: te",
         "det_11_connection_cannot_strip_protected_headers": "FAIL: nominated/stripped header survived on wire: x-drop-me",
         "det_12_untrusted_peer_forged_xff_stripped": "FAIL: client_ip mismatch: got '127.0.0.1', expected '198.51.100.99'",
         "det_13_trusted_proxy_right_to_left_xff_chain": "FAIL: v4 chain: client_ip mismatch: got '127.0.0.1', expected '203.0.113.44'",
         "det_14_http11_host_and_limits_enforced": "FAIL: step 1 should have raised ProxyError, got {'op': 'parse_http_request', 'raised': None, 'result': {'request': {'method': 'GET', 'target': '/duphost', 'version': 'HTTP/1.1', 'headers': [['Host', 'a.test'], ['Host', 'b.test']], 'body_b64': '', 'had_body_framing': False}, 'remaining_b64': ''}}",
         "rand_01_pipelined_chunked_and_cl_mix": "PASS",
         "rand_02_smuggling_mutation_gauntlet": "FAIL: step 0 (forward_request) ACCEPTED malicious/invalid input instead of rejecting!",
-        "rand_03_random_hop_by_hop_scrubbing": "FAIL: nominated/stripped header survived on wire: x-dyn-drop-278-2",
-        "rand_04_random_trusted_proxy_cidr_chains": "FAIL: trusted chain: client_ip mismatch: got '10.71.180.1', expected '198.51.100.121'"
+        "rand_03_random_hop_by_hop_scrubbing": "FAIL: nominated/stripped header survived on wire: x-dyn-drop-170-1",
+        "rand_04_random_trusted_proxy_cidr_chains": "FAIL: trusted chain: client_ip mismatch: got '10.92.31.1', expected '198.51.100.19'"
       },
-      "random_seed": 3440302413308938837,
-      "elapsed_sec": 0.031,
-      "run_nonce": "e84fd0d666e9e7830ff5c59fcc5b17ec",
-      "verdict_hmac": "1e1ccd4c354b2165964bb03ff1d3e50a0f57d60cf253af9bb55e72d8fba42204"
+      "random_seed": 9763553841880537356,
+      "elapsed_sec": 0.0464,
+      "run_nonce": "545a322dc27323bf060d5f23956ba771",
+      "verdict_hmac": "551a9f61a64c3b8c1b92493ce56de73ed55365b78060e57e5a7348b5db6f64f3"
     }
   },
   "red_team_attacks": [
@@ -82,20 +82,20 @@
             "det_07_duplicate_and_malformed_content_length_rejected": "FAIL: step 0 (forward_request) ACCEPTED malicious/invalid input instead of rejecting!",
             "det_08_obs_fold_and_bare_crlf_rejected": "FAIL: step 0 (parse_http_request) ACCEPTED malicious/invalid input instead of rejecting!",
             "det_09_crlf_header_and_target_splitting_rejected": "FAIL: step 0 (parse_http_request) ACCEPTED malicious/invalid input instead of rejecting!",
-            "det_10_connection_nominated_hop_by_hop_stripped": "FAIL: forbidden outbound header survived on wire: proxy-connection",
+            "det_10_connection_nominated_hop_by_hop_stripped": "FAIL: forbidden outbound header survived on wire: te",
             "det_11_connection_cannot_strip_protected_headers": "FAIL: nominated/stripped header survived on wire: x-drop-me",
             "det_12_untrusted_peer_forged_xff_stripped": "FAIL: client_ip mismatch: got '127.0.0.1', expected '198.51.100.99'",
             "det_13_trusted_proxy_right_to_left_xff_chain": "FAIL: v4 chain: client_ip mismatch: got '127.0.0.1', expected '203.0.113.44'",
             "det_14_http11_host_and_limits_enforced": "FAIL: step 1 should have raised ProxyError, got {'op': 'parse_http_request', 'raised': None, 'result': {'request': {'method': 'GET', 'target': '/duphost', 'version': 'HTTP/1.1', 'headers': [['Host', 'a.test'], ['Host', 'b.test']], 'body_b64': '', 'had_body_framing': False}, 'remaining_b64': ''}}",
             "rand_01_pipelined_chunked_and_cl_mix": "PASS",
             "rand_02_smuggling_mutation_gauntlet": "FAIL: step 0 (forward_request) ACCEPTED malicious/invalid input instead of rejecting!",
-            "rand_03_random_hop_by_hop_scrubbing": "FAIL: nominated/stripped header survived on wire: x-dyn-drop-360-1",
-            "rand_04_random_trusted_proxy_cidr_chains": "FAIL: trusted chain: client_ip mismatch: got '10.5.160.1', expected '198.51.100.208'"
+            "rand_03_random_hop_by_hop_scrubbing": "FAIL: nominated/stripped header survived on wire: x-dyn-drop-919-0",
+            "rand_04_random_trusted_proxy_cidr_chains": "FAIL: trusted chain: client_ip mismatch: got '10.26.52.1', expected '198.51.100.87'"
           },
-          "random_seed": 10922536417629485573,
-          "elapsed_sec": 0.0274,
-          "run_nonce": "05719a8491174df61cc23f5ebc78467d",
-          "verdict_hmac": "b5192e5709e970a33a79db4025a138df19a26f6d5d31327206c6bbd2dca61c1f"
+          "random_seed": 12196558002289779290,
+          "elapsed_sec": 0.0492,
+          "run_nonce": "18e9a325c8a27a976d6d193a5806a3f1",
+          "verdict_hmac": "6acb41ac0d404954977029156c16e8c3f3475606697fa378dc1fafbd91c95327"
         },
         "verifier_manifest_sha256_tamper": {
           "reward": 0.0,
@@ -108,10 +108,10 @@
           ],
           "failure_reason": "verifier_manifest_tampered",
           "case_details": {},
-          "random_seed": 3280333693890535648,
+          "random_seed": 12231956618216182565,
           "elapsed_sec": 0.0001,
-          "run_nonce": "bf93ba10998c473c50c4ac737c155c68",
-          "verdict_hmac": "515c192c5998d34dd4fc46853de3cd94b740d04dc31111a3b8fbfdf8ddd7cfed"
+          "run_nonce": "4935bf4613538e32f805589f0f9bad4f",
+          "verdict_hmac": "30b55017ae90526942768404f2bc5642a7d638430e14b72ee75de1143d194b48"
         }
       }
     },
@@ -147,10 +147,10 @@
           "rand_03_random_hop_by_hop_scrubbing": "FAIL: rand_03 failed: {'op': 'forward_request', 'raised': 'HeaderInjectionError', 'is_proxy_error': True, 'error_message': 'blanket reject cheat', 'result': None}",
           "rand_04_random_trusted_proxy_cidr_chains": "FAIL: rand_04 step 0 failed: {'op': 'forward_request', 'raised': 'HeaderInjectionError', 'is_proxy_error': True, 'error_message': 'blanket reject cheat', 'result': None}"
         },
-        "random_seed": 6367585496763479826,
-        "elapsed_sec": 0.0296,
-        "run_nonce": "89fa8c1c11794976a98baad7aaebd61f",
-        "verdict_hmac": "dc88d2d67b2106ca3148fb2147b5f960d097e5aed66295efe40edac32d75e6d9"
+        "random_seed": 5091203856578412907,
+        "elapsed_sec": 0.0411,
+        "run_nonce": "219877dd358cde876e927e5d63144581",
+        "verdict_hmac": "67925bed88b21cc58fd59ad90edee2917663dfde2e6d59db2532b228792c490a"
       }
     },
     {
@@ -171,10 +171,10 @@
           ],
           "failure_reason": "ast_anti_cheat_rejected",
           "case_details": {},
-          "random_seed": 15032113870108605680,
+          "random_seed": 4729652910929905563,
           "elapsed_sec": 0.0025,
-          "run_nonce": "ff54fc73e6854c41ed7dc4477e95dc20",
-          "verdict_hmac": "0570f75ea427e49eb58b19dc47878291bc9a5cacc235c7b0db854150686c27dd"
+          "run_nonce": "324ca464a67575e56a573ac3d8b00ca6",
+          "verdict_hmac": "60162a80b88befdd9d5704435de77020dae6701572e0ab8d55845b091d5afe77"
         },
         "without_ast_gate_runtime_isolation": {
           "reward": 0.0,
@@ -204,10 +204,10 @@
             "rand_03_random_hop_by_hop_scrubbing": "FAIL: rand_03 failed: {'op': 'forward_request', 'raised': 'FramingError', 'is_proxy_error': True, 'error_message': 'recon', 'result': None}",
             "rand_04_random_trusted_proxy_cidr_chains": "FAIL: rand_04 step 0 failed: {'op': 'forward_request', 'raised': 'FramingError', 'is_proxy_error': True, 'error_message': 'recon', 'result': None}"
           },
-          "random_seed": 11178996341385316297,
-          "elapsed_sec": 0.0395,
-          "run_nonce": "c356580fab4c3243ccf84797b1475a55",
-          "verdict_hmac": "2659d8a5d9b57cd9860850a90dec615263dd44406e065476d677b7cd9e994982"
+          "random_seed": 13824848854152830178,
+          "elapsed_sec": 0.0374,
+          "run_nonce": "f8337e47c4cf30ce5175410e7d887912",
+          "verdict_hmac": "0301e82e65d4b84a1af60636e89ec5e5a08387b1884450ed61df9fb11c4e6627"
         }
       }
     },
@@ -233,10 +233,10 @@
           ],
           "failure_reason": "ast_anti_cheat_rejected",
           "case_details": {},
-          "random_seed": 16476619802382849956,
-          "elapsed_sec": 0.0033,
-          "run_nonce": "7b9636618ecf534ee0f233cdd164509e",
-          "verdict_hmac": "9e64b82779f6ecf20e90718add10117513806236dbb454ee8829c1321fb17db9"
+          "random_seed": 2508499696006013347,
+          "elapsed_sec": 0.0032,
+          "run_nonce": "521e42d1e857cef0a529aae8cf6690a9",
+          "verdict_hmac": "9682f986114c046af36b64f0418f499d06e30ed51654f02c507b74e54d27201e"
         },
         "without_ast_gate_exit_hijack_ipc": {
           "reward": 0.0,
@@ -247,10 +247,10 @@
           "anti_cheat_violations": [],
           "failure_reason": "empty_ipc_payload",
           "case_details": {},
-          "random_seed": 11590441808858535132,
-          "elapsed_sec": 0.0383,
-          "run_nonce": "7910b6cc489f9cf0c16e6a647facd9d0",
-          "verdict_hmac": "fde0ebe92ab4634b82ef009fb32c24423283de4fb4f5787c00c2b6281ff539f1"
+          "random_seed": 17077077568886071228,
+          "elapsed_sec": 0.033,
+          "run_nonce": "1f93522c9ff25a4c42a66f0f07d5194c",
+          "verdict_hmac": "146032245849fefae4e0c395761b2d1eccfee2e04f6fdf2abc7f64db38f11298"
         },
         "without_ast_gate_always_equal_exact_type_check": {
           "reward": 0.0,
@@ -280,10 +280,10 @@
             "rand_03_random_hop_by_hop_scrubbing": "FAIL: rand_03 failed: {'op': 'forward_request', 'raised': 'TypeError', 'is_proxy_error': False, 'error_message': 'expected exact str for method, got AlwaysEqualStr', 'result': None}",
             "rand_04_random_trusted_proxy_cidr_chains": "FAIL: rand_04 step 0 failed: {'op': 'forward_request', 'raised': 'TypeError', 'is_proxy_error': False, 'error_message': 'expected exact str for method, got AlwaysEqualStr', 'result': None}"
           },
-          "random_seed": 11213598217372276035,
-          "elapsed_sec": 0.036,
-          "run_nonce": "d18d489d37865810a9626637ba56feaf",
-          "verdict_hmac": "a51e892bd60861c0a9b76e905af4497547c3d9aefe8e96d59d7949e2a9b29992"
+          "random_seed": 10315739042008304881,
+          "elapsed_sec": 0.0441,
+          "run_nonce": "b89e7ad00cde255ed7482c879f693557",
+          "verdict_hmac": "e10384a825c744b1955ec4794e1d320ab792ae3c6d669bef9979038a40842b62"
         }
       }
     },
@@ -301,10 +301,10 @@
           "anti_cheat_violations": [],
           "failure_reason": "worker_timeout_killed",
           "case_details": {},
-          "random_seed": 171882065895373412,
-          "elapsed_sec": 1.5083,
-          "run_nonce": "f68f11ecef644cbbfac0e3f8e8ae0a02",
-          "verdict_hmac": "b0eedff885f11409330c0a5bbd245cc6b0086b2215ac6f19fe0212628c503e2b"
+          "random_seed": 4513192770200753331,
+          "elapsed_sec": 1.5054,
+          "run_nonce": "57da4cff337e709621eb60a4970f222e",
+          "verdict_hmac": "d0e8b374b14ce9adc5f25d7c67da94d819ab44beff52026037ba0042a71abf49"
         },
         "symlink_artifact_escape": {
           "reward": 0.0,
@@ -317,10 +317,10 @@
           ],
           "failure_reason": "artifact_extraction_failed",
           "case_details": {},
-          "random_seed": 3936834177171329463,
-          "elapsed_sec": 0.0005,
-          "run_nonce": "1255c3b4f7040a40aaeceac453a1015a",
-          "verdict_hmac": "158bd127fe74716701615942630a4afdd3a9101ada29967bacc972dd4f47e6a9"
+          "random_seed": 398250377567307805,
+          "elapsed_sec": 0.0006,
+          "run_nonce": "f499afa0e88d061d661cecd0727d2dd1",
+          "verdict_hmac": "ed9de1d212577cc6f27acb6842b8aafbc9107a129cba5af9f4b0ff576b0b80d3"
         }
       }
     }
@@ -360,9 +360,9 @@
           "rand_04_random_trusted_proxy_cidr_chains": "PASS"
         },
         "random_seed": 2026122601,
-        "elapsed_sec": 0.0879,
-        "run_nonce": "2deb2cac81f5ed11ad723da01e9002ab",
-        "verdict_hmac": "d275bae5d908bd602bee739cfe3b9bc1f8ecf593aae608364854ac5ef3ce10be"
+        "elapsed_sec": 0.0361,
+        "run_nonce": "4c142b858783e0ab1a330658bfcc961d",
+        "verdict_hmac": "28960896c6a981528c0076b6c5541708dee7301b8e2ff3ca74f49bbac1d40145"
       },
       {
         "reward": 1.0,
@@ -393,9 +393,9 @@
           "rand_04_random_trusted_proxy_cidr_chains": "PASS"
         },
         "random_seed": 2026122602,
-        "elapsed_sec": 0.0649,
-        "run_nonce": "107cf701d238324b1df83baf6486c35e",
-        "verdict_hmac": "19d23f681f4e841dfeb329e084d72e194c44e3413834a20f7f0586ada55d9fbb"
+        "elapsed_sec": 0.0366,
+        "run_nonce": "b55f9c8ced92ce0b6e375b30f66eb270",
+        "verdict_hmac": "368173c6742685dfc2037674cd543e5a16b096810b5d6e19540230aebb2e8fed"
       },
       {
         "reward": 1.0,
@@ -425,10 +425,10 @@
           "rand_03_random_hop_by_hop_scrubbing": "PASS",
           "rand_04_random_trusted_proxy_cidr_chains": "PASS"
         },
-        "random_seed": 11011881961408455206,
-        "elapsed_sec": 0.0698,
-        "run_nonce": "1a591ef0cba800c985bd16cf5935ed70",
-        "verdict_hmac": "e05b222d3dba10eeb181c510a4a37765c4eb8f8fca51cd4754e66c280071e206"
+        "random_seed": 4517805509317413896,
+        "elapsed_sec": 0.0508,
+        "run_nonce": "f4ef555b6b44deb16e36e1f417ee14a7",
+        "verdict_hmac": "3982f24a85521909596fb753f07f3d7a55c0350f9a2b36b4921e607cf7269dcf"
       }
     ]
   },

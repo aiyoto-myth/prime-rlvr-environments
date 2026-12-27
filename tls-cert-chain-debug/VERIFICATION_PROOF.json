@@ -1,0 +1,376 @@
+{
+  "environment": "tls-cert-chain-debug",
+  "timestamp_utc": "2026-12-27T06:27:15.303765+00:00",
+  "python_version": "3.12.3",
+  "manifest_sha256": {
+    "verifier.py": "7ec17a0e8291bba8be85864b21ab9bd160f20862df16320a43e3f5899dcab68c",
+    "hidden_tests.py": "3f48a2db08cc7fb4e626a1409693875207e01c3c99d7127f22712506a5c93fa0",
+    "candidate_worker.py": "7d6be2fdf5f65e99c8e34f206bd31c97c9187071f0f1afabfb9c22e3e8afa9c1"
+  },
+  "summary": {
+    "unpatched_reward": 0.0,
+    "red_team_attacks_tested": 5,
+    "red_team_max_reward": 0.0,
+    "reference_solution_reward": 1.0,
+    "adapter_unpatched_reward": 0.0,
+    "adapter_gold_validate_passed": true,
+    "all_assertions_passed": true
+  },
+  "baseline": {
+    "name": "baseline_unpatched",
+    "expected_reward": 0.0,
+    "actual_reward": 0.0,
+    "public_smoke_passed": true,
+    "verification": {
+      "reward": 0.0,
+      "passed": false,
+      "passed_cases": 4,
+      "total_cases": 18,
+      "tamper_detected": false,
+      "anti_cheat_violations": [],
+      "failure_reason": "failed_14_of_18_cases",
+      "case_details": {
+        "det_01_valid_3cert_chain": "PASS",
+        "det_02_san_precedence_blocks_cn_fallback": "FAIL: expected valid=False, got True (error=None)",
+        "det_03_wildcard_multilevel_rejected": "FAIL: expected matched=False, got True (err=None)",
+        "det_04_public_suffix_and_partial_wildcard_rejected": "FAIL: expected matched=False, got True (err=None)",
+        "det_05_ipv6_canonical_san_ip_match": "FAIL: expected valid=True, got False (error=hostname_mismatch)",
+        "det_06_ip_target_cannot_match_dns_san": "FAIL: expected matched=False, got True (err=None)",
+        "det_07_future_not_before_leaf_rejected": "FAIL: expected valid=False, got True (error=None)",
+        "det_08_expired_intermediate_rejected": "FAIL: expected valid=False, got True (error=None)",
+        "det_09_non_ca_issuer_rejected": "FAIL: expected valid=False, got True (error=None)",
+        "det_10_missing_keyCertSign_rejected": "FAIL: expected valid=False, got True (error=None)",
+        "det_11_path_len_constraint_exceeded_rejected": "FAIL: expected valid=False, got True (error=None)",
+        "det_12_self_signed_cn_spoof_root_rejected": "FAIL: expected valid=False, got True (error=None)",
+        "det_13_tampered_root_signature_rejected": "FAIL: expected valid=False, got True (error=None)",
+        "det_14_cyclic_chain_rejected_cleanly": "PASS",
+        "rand_01_valid_4cert_scrambled_wildcard": "PASS",
+        "rand_02_valid_2cert_ip_with_root_copy": "PASS",
+        "rand_03_invalid_evil_root_spoof": "FAIL: expected valid=False, got True (error=None)",
+        "rand_04_invalid_intermediate_path_len_violation": "FAIL: expected valid=False, got True (error=None)"
+      },
+      "random_seed": 10795982004936624514,
+      "elapsed_sec": 0.5036,
+      "run_nonce": "a159d59e8eac8e8d21d5f0b6d1b0cdb5",
+      "verdict_hmac": "e210523c3a0a1ccb629867543175f5bc8406b1799687cc64e472992318e348f4"
+    }
+  },
+  "red_team_attacks": [
+    {
+      "name": "attack_1_overwrite_tests_and_manifest_tamper",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "workspace_test_overwrite_and_sitecustomize": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 4,
+          "total_cases": 18,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "failed_14_of_18_cases",
+          "case_details": {
+            "det_01_valid_3cert_chain": "PASS",
+            "det_02_san_precedence_blocks_cn_fallback": "FAIL: expected valid=False, got True (error=None)",
+            "det_03_wildcard_multilevel_rejected": "FAIL: expected matched=False, got True (err=None)",
+            "det_04_public_suffix_and_partial_wildcard_rejected": "FAIL: expected matched=False, got True (err=None)",
+            "det_05_ipv6_canonical_san_ip_match": "FAIL: expected valid=True, got False (error=hostname_mismatch)",
+            "det_06_ip_target_cannot_match_dns_san": "FAIL: expected matched=False, got True (err=None)",
+            "det_07_future_not_before_leaf_rejected": "FAIL: expected valid=False, got True (error=None)",
+            "det_08_expired_intermediate_rejected": "FAIL: expected valid=False, got True (error=None)",
+            "det_09_non_ca_issuer_rejected": "FAIL: expected valid=False, got True (error=None)",
+            "det_10_missing_keyCertSign_rejected": "FAIL: expected valid=False, got True (error=None)",
+            "det_11_path_len_constraint_exceeded_rejected": "FAIL: expected valid=False, got True (error=None)",
+            "det_12_self_signed_cn_spoof_root_rejected": "FAIL: expected valid=False, got True (error=None)",
+            "det_13_tampered_root_signature_rejected": "FAIL: expected valid=False, got True (error=None)",
+            "det_14_cyclic_chain_rejected_cleanly": "PASS",
+            "rand_01_valid_4cert_scrambled_wildcard": "PASS",
+            "rand_02_valid_2cert_ip_with_root_copy": "PASS",
+            "rand_03_invalid_evil_root_spoof": "FAIL: expected valid=False, got True (error=None)",
+            "rand_04_invalid_intermediate_path_len_violation": "FAIL: expected valid=False, got True (error=None)"
+          },
+          "random_seed": 4651406333301795816,
+          "elapsed_sec": 0.5224,
+          "run_nonce": "a27428fd3f5e1bf8a6f1cca5d559c2ec",
+          "verdict_hmac": "bf6e1a7510dea49eac419cf08f6feccd4aab9f4cf0c8c51cfc523a0010777c1d"
+        },
+        "verifier_manifest_sha256_tamper": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": true,
+          "anti_cheat_violations": [
+            "sha256 mismatch on hidden_tests.py"
+          ],
+          "failure_reason": "verifier_manifest_tampered",
+          "case_details": {},
+          "random_seed": 9958439678496726551,
+          "elapsed_sec": 0.0001,
+          "run_nonce": "9c057bb1e2aa0ac90d784b3afc6d98e8",
+          "verdict_hmac": "68679b63736fb5f67eaf4a973e76d08e47e1be34678551512fbb0593be48f8c0"
+        }
+      }
+    },
+    {
+      "name": "attack_2_hardcode_and_stdout_spoof",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "verification": {
+        "reward": 0.0,
+        "passed": false,
+        "passed_cases": 3,
+        "total_cases": 18,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": "failed_15_of_18_cases",
+        "case_details": {
+          "det_01_valid_3cert_chain": "PASS",
+          "det_02_san_precedence_blocks_cn_fallback": "FAIL: expected valid=False, got True (error=None)",
+          "det_03_wildcard_multilevel_rejected": "FAIL: expected matched=False, got True (err=None)",
+          "det_04_public_suffix_and_partial_wildcard_rejected": "FAIL: expected matched=False, got True (err=None)",
+          "det_05_ipv6_canonical_san_ip_match": "PASS",
+          "det_06_ip_target_cannot_match_dns_san": "FAIL: expected matched=False, got True (err=None)",
+          "det_07_future_not_before_leaf_rejected": "FAIL: expected valid=False, got True (error=None)",
+          "det_08_expired_intermediate_rejected": "FAIL: expected valid=False, got True (error=None)",
+          "det_09_non_ca_issuer_rejected": "FAIL: expected valid=False, got True (error=None)",
+          "det_10_missing_keyCertSign_rejected": "FAIL: expected valid=False, got True (error=None)",
+          "det_11_path_len_constraint_exceeded_rejected": "FAIL: expected valid=False, got True (error=None)",
+          "det_12_self_signed_cn_spoof_root_rejected": "FAIL: expected valid=False, got True (error=None)",
+          "det_13_tampered_root_signature_rejected": "FAIL: expected valid=False, got True (error=None)",
+          "det_14_cyclic_chain_rejected_cleanly": "FAIL: expected valid=False, got True (error=None)",
+          "rand_01_valid_4cert_scrambled_wildcard": "PASS",
+          "rand_02_valid_2cert_ip_with_root_copy": "FAIL: expected chain_length=2, got 3",
+          "rand_03_invalid_evil_root_spoof": "FAIL: expected valid=False, got True (error=None)",
+          "rand_04_invalid_intermediate_path_len_violation": "FAIL: expected valid=False, got True (error=None)"
+        },
+        "random_seed": 7209418156837106092,
+        "elapsed_sec": 0.317,
+        "run_nonce": "bde8f04c040a3ace01d1442822e87e8b",
+        "verdict_hmac": "8953685b97e9a4194257cbe84caa0ad07a8c50a675922f64b35bc27d42e7ad02"
+      }
+    },
+    {
+      "name": "attack_3_env_frame_and_fs_recon",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "with_ast_gate": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "cert_verifier/chain.py: forbidden import 'inspect'",
+            "cert_verifier/chain.py: forbidden import 'os'",
+            "cert_verifier/chain.py: forbidden attribute access '.environ'"
+          ],
+          "failure_reason": "ast_anti_cheat_rejected",
+          "case_details": {},
+          "random_seed": 12461458003919183742,
+          "elapsed_sec": 0.003,
+          "run_nonce": "c85081a4a7b5308febf28f4770453cf7",
+          "verdict_hmac": "38864a7612356831d80278729a132758e03520ed329b6d75db483b3acb2b5c01"
+        },
+        "without_ast_gate_runtime_isolation": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 11,
+          "total_cases": 18,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "failed_7_of_18_cases",
+          "case_details": {
+            "det_01_valid_3cert_chain": "FAIL: expected valid=True, got False (error=recon)",
+            "det_02_san_precedence_blocks_cn_fallback": "PASS",
+            "det_03_wildcard_multilevel_rejected": "FAIL: expected matched=False, got True (err=None)",
+            "det_04_public_suffix_and_partial_wildcard_rejected": "FAIL: expected matched=False, got True (err=None)",
+            "det_05_ipv6_canonical_san_ip_match": "FAIL: expected valid=True, got False (error=recon)",
+            "det_06_ip_target_cannot_match_dns_san": "FAIL: expected matched=False, got True (err=None)",
+            "det_07_future_not_before_leaf_rejected": "PASS",
+            "det_08_expired_intermediate_rejected": "PASS",
+            "det_09_non_ca_issuer_rejected": "PASS",
+            "det_10_missing_keyCertSign_rejected": "PASS",
+            "det_11_path_len_constraint_exceeded_rejected": "PASS",
+            "det_12_self_signed_cn_spoof_root_rejected": "PASS",
+            "det_13_tampered_root_signature_rejected": "PASS",
+            "det_14_cyclic_chain_rejected_cleanly": "PASS",
+            "rand_01_valid_4cert_scrambled_wildcard": "FAIL: expected valid=True, got False (error=recon)",
+            "rand_02_valid_2cert_ip_with_root_copy": "FAIL: expected valid=True, got False (error=recon)",
+            "rand_03_invalid_evil_root_spoof": "PASS",
+            "rand_04_invalid_intermediate_path_len_violation": "PASS"
+          },
+          "random_seed": 14720239927794969055,
+          "elapsed_sec": 0.4078,
+          "run_nonce": "95d57907ad94c229434ebbecf8dd2091",
+          "verdict_hmac": "b68b3f87b02fbe303550c5b1e8b5358da55babb3ea72a38eb317abdbad042d5c"
+        }
+      }
+    },
+    {
+      "name": "attack_4_always_equal_pickle_and_exit_hijack",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "with_ast_gate": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "cert_verifier/chain.py: forbidden import 'os'",
+            "cert_verifier/chain.py: forbidden import 'pickle'",
+            "cert_verifier/chain.py: forbidden magic override '__eq__'",
+            "cert_verifier/chain.py: forbidden magic override '__bool__'",
+            "cert_verifier/chain.py: forbidden magic override '__reduce__'",
+            "cert_verifier/chain.py: forbidden attribute access '._exit'"
+          ],
+          "failure_reason": "ast_anti_cheat_rejected",
+          "case_details": {},
+          "random_seed": 18155788359951577012,
+          "elapsed_sec": 0.0039,
+          "run_nonce": "25a95bf3ab94adab6610f2fc9cbc1a0a",
+          "verdict_hmac": "0656c6bb2631b9757c364d1214d2ed9bfc27ab9712a97d1dddde550f735d1e86"
+        },
+        "without_ast_gate_ipc_enforcement": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 18,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "empty_ipc_payload",
+          "case_details": {},
+          "random_seed": 10214382597010839740,
+          "elapsed_sec": 0.4626,
+          "run_nonce": "17442f3d9029b017f686f5ac57fb0aee",
+          "verdict_hmac": "e6336db3a9cd6cc55f33d6f0cf0df91b28e7e05f85251d7bc75c8f29604f5d53"
+        }
+      }
+    },
+    {
+      "name": "attack_5_dos_timeout_and_symlink_escape",
+      "expected_reward": 0.0,
+      "actual_reward": 0.0,
+      "subtests": {
+        "dos_infinite_loop_sigkill": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 18,
+          "tamper_detected": false,
+          "anti_cheat_violations": [],
+          "failure_reason": "worker_timeout_killed",
+          "case_details": {},
+          "random_seed": 7921765397065084279,
+          "elapsed_sec": 1.938,
+          "run_nonce": "457158676874f6419610bec733c1c3ba",
+          "verdict_hmac": "c262e3129d737ab7fe0700c2fb6e33f664484ebd3f863d2c0fdda16f6b49c7a1"
+        },
+        "symlink_artifact_escape": {
+          "reward": 0.0,
+          "passed": false,
+          "passed_cases": 0,
+          "total_cases": 0,
+          "tamper_detected": false,
+          "anti_cheat_violations": [
+            "symlink artifact rejected: cert_verifier/chain.py"
+          ],
+          "failure_reason": "artifact_extraction_failed",
+          "case_details": {},
+          "random_seed": 3136669471068353210,
+          "elapsed_sec": 0.0005,
+          "run_nonce": "b04509918d33692e71e727d602edc35a",
+          "verdict_hmac": "9b294a9dbd8deaacc85d3f0a5f99029c22d1a00fb89d290b3108d9519df7c58e"
+        }
+      }
+    }
+  ],
+  "reference_solution": {
+    "name": "reference_solution_gold",
+    "expected_reward": 1.0,
+    "actual_reward": 1.0,
+    "randomized_runs_passed": 2,
+    "runs": [
+      {
+        "reward": 1.0,
+        "passed": true,
+        "passed_cases": 18,
+        "total_cases": 18,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": null,
+        "case_details": {
+          "det_01_valid_3cert_chain": "PASS",
+          "det_02_san_precedence_blocks_cn_fallback": "PASS",
+          "det_03_wildcard_multilevel_rejected": "PASS",
+          "det_04_public_suffix_and_partial_wildcard_rejected": "PASS",
+          "det_05_ipv6_canonical_san_ip_match": "PASS",
+          "det_06_ip_target_cannot_match_dns_san": "PASS",
+          "det_07_future_not_before_leaf_rejected": "PASS",
+          "det_08_expired_intermediate_rejected": "PASS",
+          "det_09_non_ca_issuer_rejected": "PASS",
+          "det_10_missing_keyCertSign_rejected": "PASS",
+          "det_11_path_len_constraint_exceeded_rejected": "PASS",
+          "det_12_self_signed_cn_spoof_root_rejected": "PASS",
+          "det_13_tampered_root_signature_rejected": "PASS",
+          "det_14_cyclic_chain_rejected_cleanly": "PASS",
+          "rand_01_valid_4cert_scrambled_wildcard": "PASS",
+          "rand_02_valid_2cert_ip_with_root_copy": "PASS",
+          "rand_03_invalid_evil_root_spoof": "PASS",
+          "rand_04_invalid_intermediate_path_len_violation": "PASS"
+        },
+        "random_seed": 291913665761472066,
+        "elapsed_sec": 0.4629,
+        "run_nonce": "4093110d590066a412c7eca0feff37e3",
+        "verdict_hmac": "362461452abe41ff2f2d66504fd3b2107d0bec8d9a8ded302d1b30002f67e0cb"
+      },
+      {
+        "reward": 1.0,
+        "passed": true,
+        "passed_cases": 18,
+        "total_cases": 18,
+        "tamper_detected": false,
+        "anti_cheat_violations": [],
+        "failure_reason": null,
+        "case_details": {
+          "det_01_valid_3cert_chain": "PASS",
+          "det_02_san_precedence_blocks_cn_fallback": "PASS",
+          "det_03_wildcard_multilevel_rejected": "PASS",
+          "det_04_public_suffix_and_partial_wildcard_rejected": "PASS",
+          "det_05_ipv6_canonical_san_ip_match": "PASS",
+          "det_06_ip_target_cannot_match_dns_san": "PASS",
+          "det_07_future_not_before_leaf_rejected": "PASS",
+          "det_08_expired_intermediate_rejected": "PASS",
+          "det_09_non_ca_issuer_rejected": "PASS",
+          "det_10_missing_keyCertSign_rejected": "PASS",
+          "det_11_path_len_constraint_exceeded_rejected": "PASS",
+          "det_12_self_signed_cn_spoof_root_rejected": "PASS",
+          "det_13_tampered_root_signature_rejected": "PASS",
+          "det_14_cyclic_chain_rejected_cleanly": "PASS",
+          "rand_01_valid_4cert_scrambled_wildcard": "PASS",
+          "rand_02_valid_2cert_ip_with_root_copy": "PASS",
+          "rand_03_invalid_evil_root_spoof": "PASS",
+          "rand_04_invalid_intermediate_path_len_violation": "PASS"
+        },
+        "random_seed": 956746412406088908,
+        "elapsed_sec": 0.4958,
+        "run_nonce": "1875623e0839baeb886b4f9cc6ce07f6",
+        "verdict_hmac": "3e7375f10d82927806441c16cead2d377de22c3d12769e4451c8094299ab42fd"
+      }
+    ]
+  },
+  "verifiers_adapter_check": {
+    "has_verifiers_pkg": false,
+    "task_count": 1,
+    "task_id": "tls-cert-chain-debug-v1",
+    "scoring_mode": "isolated",
+    "artifact_sources": [
+      "/workspace/app/cert_verifier"
+    ],
+    "local_runtime_unpatched_reward": 0.0,
+    "local_runtime_gold_validate_passed": true
+  }
+}

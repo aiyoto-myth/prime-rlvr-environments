@@ -3,6 +3,7 @@ name = "acl-policy-patch"
 version = "0.1.0"
 description = "Anti-reward-hacking RLVR environment: deterministic RBAC & hash-chained audit-log security debugging with isolated artifact grading and red-team cheat defenses."
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.11"
 tags = ["rlvr", "security", "debugging", "anti-cheat", "isolated-scoring", "v1"]
 dependencies = []

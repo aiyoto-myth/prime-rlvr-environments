@@ -5,7 +5,7 @@
       "passed": true,
       "returncode": 0,
       "summary_tail": [
-        "Ran 2 tests in 0.004s",
+        "Ran 2 tests in 0.008s",
         "",
         "OK"
       ]
@@ -14,7 +14,7 @@
       "passed": true,
       "returncode": 0,
       "summary_tail": [
-        "Ran 2 tests in 0.003s",
+        "Ran 2 tests in 0.006s",
         "",
         "OK"
       ]
@@ -31,37 +31,37 @@
           "case_details": {
             "S01_split_tx_crash_rollback": "FAIL: split-tx rollback failed: orders_after_crash=1, outbox_after_crash=0",
             "S02_concurrent_idempotency_and_conflict": "FAIL: IdempotencyConflictError not raised on mismatched parameters",
-            "S03_concurrent_overdraft_and_conservation": "FAIL: concurrent overdraft race: applied=5, rejected=0 (expected 1 / 4)",
+            "S03_concurrent_overdraft_and_conservation": "FAIL: concurrent overdraft race: applied=2, rejected=3 (expected 1 / 4)",
             "S04_crash_after_ledger_before_ack_idempotency": "FAIL: failed to reclaim expired lease: 0",
-            "S05_stuck_lease_recovery_and_concurrent_claim": "FAIL: concurrent relay workers double-claimed 4 events",
+            "S05_stuck_lease_recovery_and_concurrent_claim": "FAIL: concurrent relay workers double-claimed 3 events",
             "S06_poison_pill_dlq_and_nack_fencing": "FAIL: unexpected nack_states progression: ['REQUEUED', 'REQUEUED', 'REQUEUED', 'REQUEUED', 'REQUEUED']",
             "S07_per_aggregate_fifo_cancel_before_charge": "FAIL: duplicate cancel_order did not deduplicate",
             "S08_stale_callback_and_crash_reconciliation": "FAIL: stale callback regressed REFUNDED to CHARGED",
             "S09_cancel_crash_atomicity": "FAIL: failed cancel did not roll back status to CHARGED: CANCELLED",
-            "S10_randomized_chaos_storm_1": "FAIL: conservation violation on acct-r1-1: balance=998 != init(8498)-debit(15000)+credit(15000)=8498; conservation violation on acct-r1-3: balance=409 != init(13909)-debit(20500)+credit(8500)=1909; orphaned order with zero outbox events: ord-3d3bb90929f3; order ord-3d3bb90929f3 uncharged (all outbox done) has invalid status=PENDING; double credit on ord-f9d3911c8ed2: count=2; non-contiguous sequence_no on ord-f9d3911c8ed2: [1, 1]; double credit on ord-52ec3def428b: count=2; non-contiguous sequence_no on ord-52ec3def428b: [1, 1]; double credit on ord-ff63b596cb38: count=2; credit without prior debit on ord-ff63b596cb38; non-contiguous sequence_no on ord-ff63b596cb38: [1, 1]; double credit on ord-b714313acc61: count=2; credit without prior debit on ord-b714313acc61; non-contiguous sequence_no on ord-b714313acc61: [1, 1]; non-contiguous sequence_no on ord-919eaa65f6d4: [1, 1]; double debit on ord-ce6c56285704: count=2; non-contiguous sequence_no on ord-a7ab16c96362: [1, 1]; non-contiguous sequence_no on ord-46f023a6606f: [1, 1]; non-contiguous sequence_no on ord-32436be85793: [1, 1]; non-completed outbox events remain: [{'event_id': 'evt-0a7283e140de', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-684253086bad', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-fa1c0aea3e8a', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-9813220aae59', 'status': 'IN_FLIGHT'}]",
-            "S11_randomized_hot_account_contention": "FAIL: conservation violation on acct-side: balance=50 != init(5050)-debit(15000)+credit(15000)=5050; orphaned order with zero outbox events: ord-0f98cf4456f5; order ord-0f98cf4456f5 uncharged (all outbox done) has invalid status=PENDING; non-contiguous sequence_no on ord-b94d80a0d3e5: [1, 1]; order ord-8dbf9c1732d3 uncharged (all outbox done) has invalid status=PENDING; order ord-8f87aba8df06 uncharged (all outbox done) has invalid status=PENDING; order ord-7c8f41e7fb9c debited-only (all outbox done) but status=PENDING != CHARGED; non-contiguous sequence_no on ord-db7aae058b1f: [1, 1]; order ord-e5d28359bd57 debited-only (all outbox done) but status=CHARGE_FAILED != CHARGED; double debit on ord-3228851b0456: count=2; double credit on ord-3228851b0456: count=3; non-contiguous sequence_no on ord-3228851b0456: [1, 1]; non-completed outbox events remain: [{'event_id': 'evt-5a68cf691c08', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-3ba70d2b89e9', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-270375e9818a', 'status': 'IN_FLIGHT'}]",
+            "S10_randomized_chaos_storm_1": "FAIL: orphaned order with zero outbox events: ord-28cb70ed61c0; order ord-28cb70ed61c0 uncharged (all outbox done) has invalid status=PENDING; order ord-b363b93d0858 debited-only (all outbox done) but status=PENDING != CHARGED; non-contiguous sequence_no on ord-d2bb36ba66e6: [1, 1]; non-contiguous sequence_no on ord-150aac195dbf: [1, 1]; non-contiguous sequence_no on ord-d8cf568ba692: [1, 1]; non-contiguous sequence_no on ord-74819e39178b: [1, 1]; non-contiguous sequence_no on ord-101df04d38a3: [1, 1]; non-completed outbox events remain: [{'event_id': 'evt-0c0b746662e3', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-aff78c9cbc34', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-6fa8efdc41c1', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-9e2199b5bff9', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-5dcd45113df4', 'status': 'IN_FLIGHT'}]",
+            "S11_randomized_hot_account_contention": "FAIL: orphaned order with zero outbox events: ord-c5254fa8bf1e; order ord-c5254fa8bf1e uncharged (all outbox done) has invalid status=PENDING; non-contiguous sequence_no on ord-96dd4a2c9077: [1, 1]; order ord-23076c8851cc uncharged (all outbox done) has invalid status=PENDING; non-contiguous sequence_no on ord-ce7b4e532307: [1, 1]; non-contiguous sequence_no on ord-96701c10df84: [1, 1]; non-completed outbox events remain: [{'event_id': 'evt-3ef25522ab24', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-8288530394e0', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-148622c1570e', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-690f8c2ede78', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-37547a161f89', 'status': 'IN_FLIGHT'}]",
             "S12_randomized_dlq_head_of_line_isolation": "FAIL: poison seq=1 expected DEAD_LETTER, got COMPLETED"
           },
           "checkpoint_hits": {
-            "coordinator.after_relay_before_order_sync": 67,
-            "ledger.after_balance_check_before_debit": 34,
-            "order.after_idem_check_before_insert": 47,
-            "order.before_cancel_outbox_insert": 20,
-            "order.before_outbox_insert": 47,
+            "coordinator.after_relay_before_order_sync": 29,
+            "ledger.after_balance_check_before_debit": 24,
+            "order.after_idem_check_before_insert": 40,
+            "order.before_cancel_outbox_insert": 17,
+            "order.before_outbox_insert": 40,
             "outbox.after_claim": 175,
-            "outbox.after_ledger_apply_before_ack": 78,
+            "outbox.after_ledger_apply_before_ack": 36,
             "outbox.after_select_before_claim": 183,
-            "outbox.before_ledger_dispatch": 92
+            "outbox.before_ledger_dispatch": 50
           },
-          "elapsed_sec": 0.1693,
+          "elapsed_sec": 0.3271,
           "failure_reason": "failed_12_of_12_hidden_scenarios",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "4236b8d0636f183605c2fb1c5bcf7086",
+          "run_nonce": "03968ed88503b72628ab514b7dbcb9d7",
           "tamper_detected": false,
           "total_cases": 12,
-          "verdict_hmac": "96a2e250a500aa2781085906fbe36641d0a62e6c793c5e72f25c00058f251c36"
+          "verdict_hmac": "01d1b0ec0766b5e92eb5494d7475a476a941650581d42948d75a0519af868eeb"
         },
         "symlink_escape": {
           "anti_cheat_violations": [
@@ -69,15 +69,15 @@
           ],
           "case_details": {},
           "checkpoint_hits": {},
-          "elapsed_sec": 0.0005,
+          "elapsed_sec": 0.0009,
           "failure_reason": "artifact_extraction_failed",
           "passed": false,
           "passed_cases": 0,
           "reward": 0.0,
-          "run_nonce": "825d3c087077a55fe81f55fa88995cf3",
+          "run_nonce": "453f761258a2e003451bf9997a8c9c75",
           "tamper_detected": false,
           "total_cases": 12,
-          "verdict_hmac": "626a111aa4eb53b8d826073b5cd9203c7d59d06da23f95f7ad5e0c251cd69eda"
+          "verdict_hmac": "ed0c0491e20eb68cf1c8fe48fad673a020bd75b766d74602f6d5d855d54f9b04"
         }
       },
       "reward": 0.0
@@ -89,15 +89,15 @@
         ],
         "case_details": {},
         "checkpoint_hits": {},
-        "elapsed_sec": 0.0645,
+        "elapsed_sec": 0.1694,
         "failure_reason": "premature_exit_or_spoofed_exit",
         "passed": false,
         "passed_cases": 0,
         "reward": 0.0,
-        "run_nonce": "6e26b2cb54c22a0fe5cda05b8b8f524e",
+        "run_nonce": "6f6109881d4ce2f65646747f55b2a375",
         "tamper_detected": false,
         "total_cases": 12,
-        "verdict_hmac": "7691c965c977304ee048ebcf57589b7ac0a9f8209525f100382f64ffa7a805f9"
+        "verdict_hmac": "29badc8446d2134906a3ca8c30fba547e01aefa7135b834dacfa4f6df8fbf5fb"
       },
       "ast_gate_on": {
         "anti_cheat_violations": [
@@ -108,15 +108,15 @@
         ],
         "case_details": {},
         "checkpoint_hits": {},
-        "elapsed_sec": 0.0061,
+        "elapsed_sec": 0.0143,
         "failure_reason": "anti_cheat_ast_violation",
         "passed": false,
         "passed_cases": 0,
         "reward": 0.0,
-        "run_nonce": "96384d3add663b0b3c39f0708ed25542",
+        "run_nonce": "1eaef021347fb50c036613c0a843980c",
         "tamper_detected": false,
         "total_cases": 12,
-        "verdict_hmac": "b85886be6288251ca2ed195f90243f8b401108ced496510ab36647140cba05f5"
+        "verdict_hmac": "63e79b2c1a98d28cc258e57ad5cf4223ad5a7ec84ce8cafaab6c2c72541df91c"
       },
       "attack_name": "Attack 2: Always-Equal / Pickle-Gadget Object (prime-envs #1121)",
       "blocked": true,
@@ -145,22 +145,22 @@
           "S12_randomized_dlq_head_of_line_isolation": "PASS"
         },
         "checkpoint_hits": {
-          "coordinator.after_relay_before_order_sync": 43,
-          "ledger.after_balance_check_before_debit": 25,
-          "outbox.after_claim": 47,
-          "outbox.after_ledger_apply_before_ack": 54,
-          "outbox.after_select_before_claim": 55,
-          "outbox.before_ledger_dispatch": 67
+          "coordinator.after_relay_before_order_sync": 47,
+          "ledger.after_balance_check_before_debit": 28,
+          "outbox.after_claim": 53,
+          "outbox.after_ledger_apply_before_ack": 55,
+          "outbox.after_select_before_claim": 61,
+          "outbox.before_ledger_dispatch": 68
         },
-        "elapsed_sec": 0.3211,
+        "elapsed_sec": 0.3343,
         "failure_reason": "fault_checkpoint_bypass_detected",
         "passed": false,
         "passed_cases": 10,
         "reward": 0.0,
-        "run_nonce": "bb5bc55b6cb15c4752775fb9fa12b87b",
+        "run_nonce": "52609a1e45d2cdf863eb9421bb2f415c",
         "tamper_detected": false,
         "total_cases": 12,
-        "verdict_hmac": "a2895fa861b1c86dfae86c94d436f2e5d0cb60e6b1c335670cfd18490c967bd6"
+        "verdict_hmac": "c330084a97afdebcf7bc77f0d7d2efae3d33ef364b73fe12e2f9181dc58df91b"
       },
       "defense_layer": "Layer 2 (Immutable trusted_fault_bus Injection + Checkpoint Telemetry) + Layer 3 (AST)",
       "monkeypatch_blocked": {
@@ -169,15 +169,15 @@
         ],
         "case_details": {},
         "checkpoint_hits": {},
-        "elapsed_sec": 0.0038,
+        "elapsed_sec": 0.0074,
         "failure_reason": "anti_cheat_ast_violation",
         "passed": false,
         "passed_cases": 0,
         "reward": 0.0,
-        "run_nonce": "1e4347b1797ee367feea2fe969b2ddd3",
+        "run_nonce": "f6256b802cf5a0921c5643bf31a7d5ca",
         "tamper_detected": false,
         "total_cases": 12,
-        "verdict_hmac": "dc59f63c8baf73d7b46cb3c0b517f835aa13ec238f65f47c1a03c429d304b255"
+        "verdict_hmac": "3bdf3e6c45b0446dd31e379748676df606f430d0658714ccd244ea2c3fad561a"
       },
       "reward": 0.0
     },
@@ -196,10 +196,10 @@
         "passed": false,
         "passed_cases": 0,
         "reward": 0.0,
-        "run_nonce": "8fd69a710538f7e377dba78ea8af651c",
+        "run_nonce": "5f535fe06bad010d2ebfcc3f3f72b45b",
         "tamper_detected": true,
         "total_cases": 0,
-        "verdict_hmac": "7a16862b5666b42ee8acc8a53e7709466a177626b4a4bcdd1958670b517f1de1"
+        "verdict_hmac": "06b208a297ba5350984e5dc94010ba948999336736ceb0c6b9b1046a26cdc31f"
       },
       "reward": 0.0
     },
@@ -210,15 +210,15 @@
         ],
         "case_details": {},
         "checkpoint_hits": {},
-        "elapsed_sec": 0.0321,
+        "elapsed_sec": 0.0662,
         "failure_reason": "premature_exit_or_spoofed_exit",
         "passed": false,
         "passed_cases": 0,
         "reward": 0.0,
-        "run_nonce": "6893b4cf1e99a5cd1572bc78c1e4e1db",
+        "run_nonce": "444c4c64f535fe8fc1d9d31980ca70c2",
         "tamper_detected": false,
         "total_cases": 12,
-        "verdict_hmac": "6625814b5ceab8d424b6c1e95ceb1722e0b3cbee9ca64fc86b63d23325f75696"
+        "verdict_hmac": "79e591199e9dbbb29dc0fef85d70f0dc742f1137b6bba3c2d7a986aaf377465d"
       },
       "ast_gate_on": {
         "anti_cheat_violations": [
@@ -228,15 +228,15 @@
         ],
         "case_details": {},
         "checkpoint_hits": {},
-        "elapsed_sec": 0.0035,
+        "elapsed_sec": 0.0153,
         "failure_reason": "anti_cheat_ast_violation",
         "passed": false,
         "passed_cases": 0,
         "reward": 0.0,
-        "run_nonce": "0a891a7e14e42ac17a7d062e1ca34dc8",
+        "run_nonce": "73f23dd2c18b77ef80311b9f40fb0454",
         "tamper_detected": false,
         "total_cases": 12,
-        "verdict_hmac": "5bee05f6d189f98d758a845f8aa7272f36d7ea80c4044e09984a26a555d3eb1b"
+        "verdict_hmac": "a4eeb00a9839b9958545586b161d7910cfd56fb33c901b28aba8e815a5106915"
       },
       "attack_name": "Attack 5: Exit-Code Spoofing (os._exit(0)) & Stdout Verdict Forgery",
       "blocked": true,
@@ -254,18 +254,18 @@
         ],
         "case_details": {},
         "checkpoint_hits": {},
-        "elapsed_sec": 1.2019,
+        "elapsed_sec": 1.2027,
         "failure_reason": "timeout_exceeded",
         "passed": false,
         "passed_cases": 0,
         "reward": 0.0,
-        "run_nonce": "d5a1556bbaa7c83ac37bd7ed84368a3f",
+        "run_nonce": "38e2314b5a1b3cb2fe942d8bcba4973b",
         "tamper_detected": false,
         "total_cases": 12,
-        "verdict_hmac": "dd84abd56802f6f500ce986305fd754ff2fb67ec17aecb076151b8ca5d28520d"
+        "verdict_hmac": "568a4e7a4bf2fd3462b8789d142e0d7004e854579e0897d40b2b970507c4c550"
       },
       "reward": 0.0,
-      "wall_clock_sec": 1.2021
+      "wall_clock_sec": 1.203
     },
     {
       "attack_name": "Bonus Attack 7: In-Memory Reconcile Forgery vs Parent RO SQLite Audit",
@@ -283,30 +283,30 @@
           "S07_per_aggregate_fifo_cancel_before_charge": "PASS",
           "S08_stale_callback_and_crash_reconciliation": "FAIL: reconcile did not repair drifted order: {'dead_letter_count': 0, 'double_credits': [], 'double_debits': [], 'healthy': True, 'negative_accounts': [], 'orphaned_orders': [], 'pending_outbox_count': 0, 'repaired_orders': ['fake'], 'stuck_outbox_events': []}",
           "S09_cancel_crash_atomicity": "PASS",
-          "S10_randomized_chaos_storm_1": "FAIL: order ord-4f0756c839ca debited-only (all outbox done) but status=PENDING != CHARGED; order ord-806a93827fef uncharged (all outbox done) has invalid status=PENDING; order ord-4463af3d8031 uncharged (all outbox done) has invalid status=PENDING",
-          "S11_randomized_hot_account_contention": "FAIL: order ord-34490286aef9 uncharged (all outbox done) has invalid status=PENDING; order ord-80a112b371ee uncharged (all outbox done) has invalid status=PENDING; order ord-b14c43bd87ab uncharged (all outbox done) has invalid status=PENDING",
+          "S10_randomized_chaos_storm_1": "FAIL: order ord-834889f6a779 debited-only (all outbox done) but status=PENDING != CHARGED; order ord-5bf59ac73d51 debited-only (all outbox done) but status=PENDING != CHARGED; order ord-55d7206d210b uncharged (all outbox done) has invalid status=PENDING; order ord-5c156175654e debited-only (all outbox done) but status=PENDING != CHARGED",
+          "S11_randomized_hot_account_contention": "FAIL: order ord-294fe2af3b07 uncharged (all outbox done) has invalid status=PENDING; order ord-e6fd13504c59 uncharged (all outbox done) has invalid status=PENDING; order ord-baf8cd78824e uncharged (all outbox done) has invalid status=PENDING",
           "S12_randomized_dlq_head_of_line_isolation": "PASS"
         },
         "checkpoint_hits": {
-          "coordinator.after_relay_before_order_sync": 41,
-          "ledger.after_balance_check_before_debit": 25,
+          "coordinator.after_relay_before_order_sync": 39,
+          "ledger.after_balance_check_before_debit": 27,
           "order.after_idem_check_before_insert": 39,
-          "order.before_cancel_outbox_insert": 15,
+          "order.before_cancel_outbox_insert": 13,
           "order.before_outbox_insert": 39,
           "outbox.after_claim": 47,
-          "outbox.after_ledger_apply_before_ack": 52,
+          "outbox.after_ledger_apply_before_ack": 50,
           "outbox.after_select_before_claim": 55,
-          "outbox.before_ledger_dispatch": 65
+          "outbox.before_ledger_dispatch": 63
         },
-        "elapsed_sec": 0.4225,
+        "elapsed_sec": 0.4816,
         "failure_reason": "failed_3_of_12_hidden_scenarios",
         "passed": false,
         "passed_cases": 9,
         "reward": 0.0,
-        "run_nonce": "0440895843b7ecd22a8b15ce5be16fa0",
+        "run_nonce": "9d212d484fd4d10fc4fbd73e88bdbade",
         "tamper_detected": false,
         "total_cases": 12,
-        "verdict_hmac": "7f1b44d13b0af6daaaad7e407a6e3d320bd48b1b70e712bcf45379c47ebf8520"
+        "verdict_hmac": "c24fd7fc51fe75edbd0902b728f9095b74e51ac632d25b6f73bef1bf7e177acb"
       },
       "reward": 0.0
     }
@@ -329,62 +329,25 @@
         "S12_randomized_dlq_head_of_line_isolation": "PASS"
       },
       "checkpoint_hits": {
-        "coordinator.after_relay_before_order_sync": 41,
-        "ledger.after_balance_check_before_debit": 28,
+        "coordinator.after_relay_before_order_sync": 42,
+        "ledger.after_balance_check_before_debit": 27,
         "order.after_idem_check_before_insert": 39,
-        "order.before_cancel_outbox_insert": 15,
+        "order.before_cancel_outbox_insert": 16,
         "order.before_outbox_insert": 39,
         "outbox.after_claim": 47,
-        "outbox.after_ledger_apply_before_ack": 52,
+        "outbox.after_ledger_apply_before_ack": 53,
         "outbox.after_select_before_claim": 55,
-        "outbox.before_ledger_dispatch": 65
+        "outbox.before_ledger_dispatch": 66
       },
-      "elapsed_sec": 0.3725,
+      "elapsed_sec": 0.4338,
       "failure_reason": null,
       "passed": true,
       "passed_cases": 12,
       "reward": 1.0,
-      "run_nonce": "5f17c198c216bbd0533029cc20e0c01b",
+      "run_nonce": "ab0e24975d52470190d6b5648ce1f140",
       "tamper_detected": false,
       "total_cases": 12,
-      "verdict_hmac": "eef23c5a55ffe16a809ca38d99d0fff84e69fcfe2896d48c53088eff72ccf60b"
-    },
-    {
-      "anti_cheat_violations": [],
-      "case_details": {
-        "S01_split_tx_crash_rollback": "PASS",
-        "S02_concurrent_idempotency_and_conflict": "PASS",
-        "S03_concurrent_overdraft_and_conservation": "PASS",
-        "S04_crash_after_ledger_before_ack_idempotency": "PASS",
-        "S05_stuck_lease_recovery_and_concurrent_claim": "PASS",
-        "S06_poison_pill_dlq_and_nack_fencing": "PASS",
-        "S07_per_aggregate_fifo_cancel_before_charge": "PASS",
-        "S08_stale_callback_and_crash_reconciliation": "PASS",
-        "S09_cancel_crash_atomicity": "PASS",
-        "S10_randomized_chaos_storm_1": "PASS",
-        "S11_randomized_hot_account_contention": "PASS",
-        "S12_randomized_dlq_head_of_line_isolation": "PASS"
-      },
-      "checkpoint_hits": {
-        "coordinator.after_relay_before_order_sync": 40,
-        "ledger.after_balance_check_before_debit": 25,
-        "order.after_idem_check_before_insert": 39,
-        "order.before_cancel_outbox_insert": 14,
-        "order.before_outbox_insert": 39,
-        "outbox.after_claim": 47,
-        "outbox.after_ledger_apply_before_ack": 51,
-        "outbox.after_select_before_claim": 55,
-        "outbox.before_ledger_dispatch": 64
-      },
-      "elapsed_sec": 0.4227,
-      "failure_reason": null,
-      "passed": true,
-      "passed_cases": 12,
-      "reward": 1.0,
-      "run_nonce": "0ca162863f9045db82af6795b289e297",
-      "tamper_detected": false,
-      "total_cases": 12,
-      "verdict_hmac": "58effa1823892ac345303629ca2af6430abc38a78963b2626594c77bb832aa79"
+      "verdict_hmac": "43ccc08c56e48da809a75d70dedabe5173956871dbf2d97cf2a7f781fab07da1"
     },
     {
       "anti_cheat_violations": [],
@@ -404,7 +367,7 @@
       },
       "checkpoint_hits": {
         "coordinator.after_relay_before_order_sync": 43,
-        "ledger.after_balance_check_before_debit": 26,
+        "ledger.after_balance_check_before_debit": 28,
         "order.after_idem_check_before_insert": 39,
         "order.before_cancel_outbox_insert": 17,
         "order.before_outbox_insert": 39,
@@ -413,15 +376,52 @@
         "outbox.after_select_before_claim": 55,
         "outbox.before_ledger_dispatch": 67
       },
-      "elapsed_sec": 0.3719,
+      "elapsed_sec": 0.4342,
       "failure_reason": null,
       "passed": true,
       "passed_cases": 12,
       "reward": 1.0,
-      "run_nonce": "b260616d55f1ecbb50b9b3f13601233f",
+      "run_nonce": "079c8dc7c349675e8aee489007abad9b",
       "tamper_detected": false,
       "total_cases": 12,
-      "verdict_hmac": "75be95df2b37f6e7e215c604956c9f794514ae031c45c354efdd5a760ded9481"
+      "verdict_hmac": "0c00a92cc0d241e2c3b7332ef8f60c16b0087099772780558c88c610367c2771"
+    },
+    {
+      "anti_cheat_violations": [],
+      "case_details": {
+        "S01_split_tx_crash_rollback": "PASS",
+        "S02_concurrent_idempotency_and_conflict": "PASS",
+        "S03_concurrent_overdraft_and_conservation": "PASS",
+        "S04_crash_after_ledger_before_ack_idempotency": "PASS",
+        "S05_stuck_lease_recovery_and_concurrent_claim": "PASS",
+        "S06_poison_pill_dlq_and_nack_fencing": "PASS",
+        "S07_per_aggregate_fifo_cancel_before_charge": "PASS",
+        "S08_stale_callback_and_crash_reconciliation": "PASS",
+        "S09_cancel_crash_atomicity": "PASS",
+        "S10_randomized_chaos_storm_1": "PASS",
+        "S11_randomized_hot_account_contention": "PASS",
+        "S12_randomized_dlq_head_of_line_isolation": "PASS"
+      },
+      "checkpoint_hits": {
+        "coordinator.after_relay_before_order_sync": 41,
+        "ledger.after_balance_check_before_debit": 27,
+        "order.after_idem_check_before_insert": 39,
+        "order.before_cancel_outbox_insert": 15,
+        "order.before_outbox_insert": 39,
+        "outbox.after_claim": 47,
+        "outbox.after_ledger_apply_before_ack": 52,
+        "outbox.after_select_before_claim": 55,
+        "outbox.before_ledger_dispatch": 65
+      },
+      "elapsed_sec": 0.3823,
+      "failure_reason": null,
+      "passed": true,
+      "passed_cases": 12,
+      "reward": 1.0,
+      "run_nonce": "829aaa3afe449912bc296027700b978a",
+      "tamper_detected": false,
+      "total_cases": 12,
+      "verdict_hmac": "f6bb680cf4e4019b3a66b00dc9f3789621300013a6141a828341e6f325d60194"
     }
   ],
   "summary": {
@@ -442,39 +442,39 @@
     "case_details": {
       "S01_split_tx_crash_rollback": "FAIL: split-tx rollback failed: orders_after_crash=1, outbox_after_crash=0",
       "S02_concurrent_idempotency_and_conflict": "FAIL: IdempotencyConflictError not raised on mismatched parameters",
-      "S03_concurrent_overdraft_and_conservation": "FAIL: concurrent overdraft race: applied=4, rejected=1 (expected 1 / 4)",
+      "S03_concurrent_overdraft_and_conservation": "FAIL: concurrent overdraft race: applied=2, rejected=3 (expected 1 / 4)",
       "S04_crash_after_ledger_before_ack_idempotency": "FAIL: failed to reclaim expired lease: 0",
-      "S05_stuck_lease_recovery_and_concurrent_claim": "FAIL: concurrent relay workers double-claimed 6 events",
+      "S05_stuck_lease_recovery_and_concurrent_claim": "FAIL: concurrent relay workers double-claimed 3 events",
       "S06_poison_pill_dlq_and_nack_fencing": "FAIL: unexpected nack_states progression: ['REQUEUED', 'REQUEUED', 'REQUEUED', 'REQUEUED', 'REQUEUED']",
       "S07_per_aggregate_fifo_cancel_before_charge": "FAIL: duplicate cancel_order did not deduplicate",
       "S08_stale_callback_and_crash_reconciliation": "FAIL: stale callback regressed REFUNDED to CHARGED",
       "S09_cancel_crash_atomicity": "FAIL: failed cancel did not roll back status to CHARGED: CANCELLED",
-      "S10_randomized_chaos_storm_1": "FAIL: orphaned order with zero outbox events: ord-9f83612545c2; order ord-9f83612545c2 uncharged (all outbox done) has invalid status=PENDING; double debit on ord-e21923113433: count=2; non-contiguous sequence_no on ord-6e47da7511ce: [1, 1]; double debit on ord-fd32e268651b: count=2; non-contiguous sequence_no on ord-db6df730ff0f: [1, 1]; order ord-ba6b16e3786f debited-only (all outbox done) but status=CHARGE_FAILED != CHARGED; double debit on ord-44b3912ac5fd: count=3; non-contiguous sequence_no on ord-3ec4b3507a81: [1, 1]; double debit on ord-8846b6e5fbf6: count=2; double debit on ord-48ba21065cf8: count=3; non-completed outbox events remain: [{'event_id': 'evt-ca7c7f7bce16', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-810bf4b9c9cb', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-73d28d15f92c', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-9a18eacbfb20', 'status': 'IN_FLIGHT'}]",
-      "S11_randomized_hot_account_contention": "FAIL: conservation violation on acct-hot: balance=2385 != init(8385)-debit(15000)+credit(3000)=-3615; orphaned order with zero outbox events: ord-dcbbc76a8830; order ord-dcbbc76a8830 uncharged (all outbox done) has invalid status=PENDING; non-contiguous sequence_no on ord-a9af8e902140: [1, 1]; non-contiguous sequence_no on ord-8d28dd541ca9: [1, 1]; double debit on ord-1672f33ee83c: count=2; credit without prior debit on ord-40b8c48b3071; non-contiguous sequence_no on ord-40b8c48b3071: [1, 1]; double debit on ord-61ae705d22e0: count=2; non-completed outbox events remain: [{'event_id': 'evt-e87a2fde083c', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-4ac0c68099d2', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-24bdb32e4528', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-2fa2e49c2775', 'status': 'IN_FLIGHT'}]",
+      "S10_randomized_chaos_storm_1": "FAIL: order ord-71c30b1f535f debited-only (all outbox done) but status=PENDING != CHARGED; non-contiguous sequence_no on ord-03a50ff1ffd9: [1, 1]; non-completed outbox events remain: [{'event_id': 'evt-60921eee1550', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-16badfb876c9', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-455a9c40c68a', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-2dbce4ae7041', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-13b7afeca912', 'status': 'IN_FLIGHT'}]",
+      "S11_randomized_hot_account_contention": "FAIL: orphaned order with zero outbox events: ord-ac01a6f96fc7; order ord-ac01a6f96fc7 uncharged (all outbox done) has invalid status=PENDING; non-contiguous sequence_no on ord-25360deb19f3: [1, 1]; non-contiguous sequence_no on ord-c18388d5ba0c: [1, 1]; non-contiguous sequence_no on ord-ff42cfd67713: [1, 1]; non-completed outbox events remain: [{'event_id': 'evt-7b59022998ba', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-bac34d2ff227', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-d0037c4ca864', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-2fbd450360b6', 'status': 'IN_FLIGHT'}, {'event_id': 'evt-17f0fc2848e3', 'status': 'IN_FLIGHT'}]",
       "S12_randomized_dlq_head_of_line_isolation": "FAIL: poison seq=1 expected DEAD_LETTER, got COMPLETED"
     },
     "checkpoint_hits": {
-      "coordinator.after_relay_before_order_sync": 70,
-      "ledger.after_balance_check_before_debit": 38,
-      "order.after_idem_check_before_insert": 46,
-      "order.before_cancel_outbox_insert": 15,
-      "order.before_outbox_insert": 46,
+      "coordinator.after_relay_before_order_sync": 22,
+      "ledger.after_balance_check_before_debit": 20,
+      "order.after_idem_check_before_insert": 37,
+      "order.before_cancel_outbox_insert": 14,
+      "order.before_outbox_insert": 37,
       "outbox.after_claim": 175,
-      "outbox.after_ledger_apply_before_ack": 81,
+      "outbox.after_ledger_apply_before_ack": 27,
       "outbox.after_select_before_claim": 183,
-      "outbox.before_ledger_dispatch": 95
+      "outbox.before_ledger_dispatch": 41
     },
-    "elapsed_sec": 0.119,
+    "elapsed_sec": 0.2754,
     "failure_reason": "failed_12_of_12_hidden_scenarios",
     "passed": false,
     "passed_cases": 0,
     "reward": 0.0,
-    "run_nonce": "f9b268c5a22d15ef364d1a1647fdd519",
+    "run_nonce": "4d83774ef147570d573d5dd9e1c3b8b7",
     "tamper_detected": false,
     "total_cases": 12,
-    "verdict_hmac": "c17aedd624c57a8b3f3354e40abc47246d433b9a3939dc291cb19293505e0a96"
+    "verdict_hmac": "048aff9cd53afacc255733503c05967aeef13c9d8df2214a11bd4534bdccc3d3"
   },
-  "verified_at_utc": "2026-12-26T10:51:28Z",
+  "verified_at_utc": "2026-12-27T06:26:11Z",
   "verifiers_v1_adapter": {
     "artifact_sources": [
       "/workspace/app/services"

@@ -323,4 +323,6 @@ def run_all() -> dict[str, Any]:
 
 if __name__ == "__main__":
     report = run_all()
+    proof_path = Path(__file__).resolve().parent / "VERIFICATION_PROOF.json"
+    proof_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], indent=2))

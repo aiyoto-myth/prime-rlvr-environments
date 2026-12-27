@@ -412,7 +412,10 @@ def main() -> int:
     }
     report["summary"] = summary
 
-    PROOF_PATH.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    import re
+    serialized = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    serialized = re.sub(r"/tmp/audit_case_[A-Za-z0-9_]+/", "<ephemeral_temp_dir>/", serialized)
+    PROOF_PATH.write_text(serialized, encoding="utf-8")
     print(json.dumps(summary, indent=2))
     print(f"Saved full verification proof to: {PROOF_PATH}")
     return 0
